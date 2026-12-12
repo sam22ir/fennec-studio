@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { useRouter } from "next/navigation";
+import { SOCIAL_LINKS } from "../site-config";
 import Link from "next/link";
 import Image from "next/image";
 import { Compass, Cpu, Globe, Languages, Layers, LayoutDashboard, MapPin, Gauge, Type } from "lucide-react";
@@ -92,7 +92,6 @@ const standardIcons = [Compass, Languages, Layers, LayoutDashboard];
 // Shared Vision page body. Each route passes its locale so the static HTML
 // already contains that language's copy.
 export function VisionContent({ initialLocale }: { initialLocale: Locale }) {
-  const router = useRouter();
   const locale = initialLocale;
   const isArabic = locale === "ar";
   const t = copy[locale];
@@ -104,13 +103,10 @@ export function VisionContent({ initialLocale }: { initialLocale: Locale }) {
     document.documentElement.dir = isArabic ? "rtl" : "ltr";
   }, [locale, isArabic]);
 
-  const toggleLanguage = () => {
-    router.push(isArabic ? "/en/vision" : "/vision");
-  };
 
   return (
     <div className={`fennec-taste-root ${isArabic ? "is-rtl" : "is-ltr"}`} dir={isArabic ? "rtl" : "ltr"}>
-      <Header locale={locale} isArabic={isArabic} onToggleLocale={toggleLanguage} anchorBase={anchorBase} />
+      <Header locale={locale} isArabic={isArabic} switchHref={isArabic ? "/en/vision" : "/vision"} anchorBase={anchorBase} />
 
       <main id="main-content" className="vs-page">
         {/* 1. MANIFESTO */}
@@ -231,6 +227,9 @@ export function VisionContent({ initialLocale }: { initialLocale: Locale }) {
           <nav className="ft-nav" aria-label={isArabic ? "روابط سريعة" : "Footer"}>
             {t.footerNav.map(([label, id]) => (
               <a key={id} href={`${anchorBase}${id}`}>{label}</a>
+            ))}
+            {SOCIAL_LINKS.map((s) => (
+              <a key={s.href} href={s.href} target="_blank" rel="noopener noreferrer">{s.label}</a>
             ))}
           </nav>
           <span className="ft-copy">

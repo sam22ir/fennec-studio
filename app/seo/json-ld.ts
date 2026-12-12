@@ -51,7 +51,7 @@ const applicationCategory: Record<ProjectSlug, string> = {
 const operatingSystem: Partial<Record<ProjectSlug, string>> = {
   "lamsa-studio": "Web",
   bac: "Android",
-  koupa: "iOS, Android",
+  koupa: "Android",
   lamsa: "Android",
   nexus: "Desktop",
 };

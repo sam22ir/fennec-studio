@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect } from "react";
+import { LamsaShowcase } from "../../components/LamsaShowcase";
+import { INSTAGRAM_DM, SOCIAL_LINKS } from "../../site-config";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Languages } from "lucide-react";
@@ -27,6 +29,8 @@ export function CaseStudyClient({ slug, locale }: CaseStudyClientProps) {
   const BackIcon = isArabic ? ArrowRight : ArrowLeft;
   const homeHref = isArabic ? "/" : "/en";
   const switchHref = isArabic ? `/en/projects/${slug}` : `/projects/${slug}`;
+  // Apps still in closed testing ask visitors to message a code on Instagram to join.
+  const testerCode = ({ koupa: "KOUPA", bac: "BAC" } as Partial<Record<ProjectSlug, string>>)[slug];
 
   useEffect(() => {
     document.documentElement.lang = locale;
@@ -45,6 +49,9 @@ export function CaseStudyClient({ slug, locale }: CaseStudyClientProps) {
       footerTag: "Independent Digital Product Studio · Algeria",
       contact: "Start a conversation",
       langSwitch: "عربي",
+      testersTitle: "Be one of the first testers",
+      testersText: "It's in closed testing on Google Play. Message {code} to Fennec on Instagram and we'll add you.",
+      testersAction: "Message us on Instagram",
       langAria: "Switch to Arabic",
     },
     ar: {
@@ -58,6 +65,9 @@ export function CaseStudyClient({ slug, locale }: CaseStudyClientProps) {
       footerTag: "استوديو منتجات رقمية مستقل · الجزائر",
       contact: "ابدأ محادثة معنا",
       langSwitch: "EN",
+      testersTitle: "كن من أوائل المجرّبين",
+      testersText: "التطبيق في اختبار مغلق على Google Play. راسل Fennec على Instagram بكلمة {code} ونضيفك.",
+      testersAction: "راسلنا على Instagram",
       langAria: "Switch to English",
     },
   }[locale];
@@ -155,6 +165,20 @@ export function CaseStudyClient({ slug, locale }: CaseStudyClientProps) {
                 {slug === "masroof" && <MasroofInteractivePreview isArabic={isArabic} />}
                 {slug === "lamsa" && <LamsaInteractivePreview isArabic={isArabic} />}
                 {slug === "nexus" && <NexusInteractivePreview isArabic={isArabic} />}
+                {slug === "lamsa-studio" && <LamsaShowcase isArabic={isArabic} />}
+                {slug === "bac" && (
+                  <div className="bac-screens">
+                    {[1, 2, 3].map((n) => (
+                      <Image
+                        key={n}
+                        src={`/projects/bac/screen-${n}.webp`}
+                        alt={isArabic ? `شاشة من تطبيق مراجعة البكالوريا ${n}` : `BAC Revision app screen ${n}`}
+                        width={540}
+                        height={960}
+                      />
+                    ))}
+                  </div>
+                )}
               </div>
             </div>
           </div>
@@ -226,6 +250,19 @@ export function CaseStudyClient({ slug, locale }: CaseStudyClientProps) {
           <AndroidDownload android={project.android} isArabic={isArabic} />
         )}
 
+        {testerCode && (
+          <section className="case-section-block case-testers">
+            <div className="case-content-container">
+              <h2 className="case-testers-title">{ui.testersTitle}</h2>
+              <p className="case-testers-text">{ui.testersText.replace("{code}", testerCode)}</p>
+              <a href={INSTAGRAM_DM} target="_blank" rel="noopener noreferrer" className="btn-case-primary">
+                <span>{ui.testersAction}</span>
+                <ArrowUpRight size={17} />
+              </a>
+            </div>
+          </section>
+        )}
+
         {project.siteUrl && (
           <section className="case-section-block bg-subtle">
             <div className="case-content-container">
@@ -256,6 +293,12 @@ export function CaseStudyClient({ slug, locale }: CaseStudyClientProps) {
               </Link>
               <p>{ui.footerTag}</p>
             </div>
+            {SOCIAL_LINKS.map((s) => (
+              <a key={s.href} href={s.href} target="_blank" rel="noopener noreferrer" className="case-footer-cta">
+                <span>{s.label}</span>
+                <ArrowUpRight size={17} />
+              </a>
+            ))}
             <a
               href="mailto:info.fennec.vision@gmail.com"
               className="case-footer-cta"

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { Languages, Menu, X, ArrowUpRight } from "lucide-react";
 
@@ -10,13 +11,14 @@ type NavItem = { id: string; label: string; href?: string };
 
 interface HeaderProps {
   locale: Locale;
-  onToggleLocale: () => void;
+  // The same page in the other language, as a real link Google and long-press can follow.
+  switchHref: string;
   isArabic: boolean;
   // Prefix for in-page anchors. Empty on the home page; "/" or "/en" on other pages.
   anchorBase?: string;
 }
 
-export function Header({ locale, onToggleLocale, isArabic, anchorBase = "" }: HeaderProps) {
+export function Header({ locale, switchHref, isArabic, anchorBase = "" }: HeaderProps) {
   const [activeSection, setActiveSection] = useState<string>("top");
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -184,15 +186,15 @@ export function Header({ locale, onToggleLocale, isArabic, anchorBase = "" }: He
           </nav>
 
           <div className="header-actions">
-            <button
+            <Link
               className="lang-pill"
-              type="button"
-              onClick={onToggleLocale}
+              href={switchHref}
+              hrefLang={isArabic ? "en" : "ar"}
               aria-label={isArabic ? "Switch to English" : "التبديل إلى العربية"}
             >
               <Languages size={14} className="lang-icon" aria-hidden="true" />
               <span className="lang-text">{isArabic ? "EN" : "عربي"}</span>
-            </button>
+            </Link>
 
             <a href={`${anchorBase}#contact`} className="header-cta" onClick={(e) => handleNavClick(e, "contact")}>
               <span>{ctaText}</span>

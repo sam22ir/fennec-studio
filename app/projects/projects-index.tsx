@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { SOCIAL_LINKS } from "../site-config";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Languages } from "lucide-react";
@@ -189,6 +190,11 @@ export function ProjectsIndex({ locale }: ProjectsIndexProps) {
             <Link href={homeHref} className="footer-meta" style={{ textDecoration: "underline" }}>
               {ui.home}
             </Link>
+            {SOCIAL_LINKS.map((s) => (
+              <a key={s.href} href={s.href} target="_blank" rel="noopener noreferrer" className="footer-meta" style={{ textDecoration: "underline" }}>
+                {s.label}
+              </a>
+            ))}
           </div>
         </div>
       </footer>

@@ -28,7 +28,7 @@ export function NabdhInteractivePreview({ isArabic }: { isArabic: boolean }) {
         <div className="nabdh-app-header">
           <div className="patient-avatar">س</div>
           <div className="patient-info">
-            <span className="patient-greeting">{isArabic ? "مرحباً سمير" : "Hello, Samir"}</span>
+            <span className="patient-greeting">{isArabic ? "مرحباً أمين" : "Hello, Amine"}</span>
             <h4>{isArabic ? "حجز موعد طبي" : "Book Medical Visit"}</h4>
           </div>
         </div>

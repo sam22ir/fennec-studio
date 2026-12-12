@@ -2579,7 +2579,7 @@ html { scroll-behavior: smooth; }
   box-shadow: 0 40px 80px -40px rgba(13, 42, 30, 0.35), 0 2px 0 rgba(20, 27, 21, 0.03);
 }
 .hx-shelf-label { font-size: 0.82rem; font-weight: 600; color: var(--ink-muted); }
-.hx-tiles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(8px, 1.2vw, 14px); }
+.hx-tiles { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(8px, 1.2vw, 14px); }
 .hx-btn-toggle {
   display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 12px;
   border: 1px solid rgba(20, 27, 21, 0.18); background: transparent; color: var(--ink); font-size: 0.92rem; font-weight: 600;
@@ -2922,3 +2922,39 @@ html { scroll-behavior: smooth; }
 @media (max-width: 560px) {
   .vs-principle-list { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* ---------- Audit fixes, Dec 2026 ---------- */
+@media (max-width: 640px) {
+  /* six apps sit in two even rows of three on phones */
+  .hx-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .hx-tile { width: 72%; justify-self: center; }
+  /* the pause control shrinks to its icon so the first app card sits higher */
+  .hx-actions { flex-wrap: nowrap; gap: 10px; }
+  .hx-btn-primary { flex: 1; }
+  .hx-btn-toggle { padding: 0 13px; }
+  .hx-btn-toggle span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+
+/* Lamsa Studio before / after on the featured card */
+.ls-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: end; }
+.ls-shot { margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.ls-shot img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 20px; box-shadow: 0 24px 48px -28px rgba(13, 42, 30, 0.55); }
+.ls-shot figcaption { font-size: 0.85rem; font-weight: 600; color: var(--ink-muted); text-align: center; }
+.ls-shot-after { transform: translateY(-18px); }
+.ls-shot-after figcaption { color: var(--green); }
+.flagship-note { margin: 10px 0 0; font-size: 0.9rem; color: var(--ink-muted); }
+
+/* Tester call on apps in closed testing */
+.case-testers .case-content-container { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.case-testers-title { margin: 0; font-size: clamp(1.3rem, 2.4vw, 1.7rem); }
+.case-testers-text { margin: 0; max-width: 60ch; color: var(--ink-muted); line-height: 1.7; }
+
+/* Not-found page */
+.nf { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 48px 24px; text-align: center; font-family: inherit; }
+.nf-title { margin: 12px 0 0; font-size: clamp(1.6rem, 5vw, 2.4rem); }
+.nf-sub { margin: 0; color: var(--ink-muted); }
+.nf-apps { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.nf-apps a { display: inline-block; padding: 10px 16px; border-radius: 12px; border: 1px solid var(--line); color: inherit; text-decoration: none; font-weight: 600; }
+.nf-apps a:hover { border-color: var(--green); }
+.nf-links { margin: 8px 0 0; color: var(--ink-muted); }
+.nf-links a { color: var(--green); }

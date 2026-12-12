@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState, type CSSProperties } from "react";
-import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import { motion, MotionConfig, useReducedMotion } from "framer-motion";
@@ -14,7 +13,6 @@ import {
   Languages,
   Layers,
   LayoutDashboard,
-  Mail,
   Copy,
   Check,
   Globe,
@@ -23,7 +21,8 @@ import {
 } from "lucide-react";
 import { Header } from "./components/Header";
 import { Hero } from "./components/Hero";
-import { KoupaShowcase } from "./components/KoupaShowcase";
+import { LamsaShowcase } from "./components/LamsaShowcase";
+import { SOCIAL_LINKS } from "./site-config";
 import { productBrands, productOrder } from "./components/product-brands";
 import { StanceWave } from "./components/StanceWave";
 import { projects, homeSlugs, ProjectSlug, LocalizedProject } from "./projects/project-data";
@@ -33,7 +32,6 @@ export type Locale = "en" | "ar";
 // Shared home page body. Each route passes its locale so the statically
 // exported HTML already contains that language's copy.
 export function HomeContent({ initialLocale }: { initialLocale: Locale }) {
-  const router = useRouter();
   const locale = initialLocale;
   const [copied, setCopied] = useState(false);
   const [copyFailed, setCopyFailed] = useState(false);
@@ -45,10 +43,6 @@ export function HomeContent({ initialLocale }: { initialLocale: Locale }) {
     document.documentElement.dir = isArabic ? "rtl" : "ltr";
   }, [locale, isArabic]);
 
-  // Language switch is a route change: "/" is Arabic, "/en" is English.
-  const toggleLanguage = () => {
-    router.push(isArabic ? "/en" : "/");
-  };
 
   const copyEmail = async () => {
     try {
@@ -96,9 +90,10 @@ export function HomeContent({ initialLocale }: { initialLocale: Locale }) {
         title: "Crafted for real impact",
         subtitle: "A selection of deployed digital products built with obsessive attention to user trust and system performance",
         viewCase: "Explore case study",
-        liveDemo: "Try it live",
+        liveDemo: "Try it free",
+        freeNote: "3 free pictures when you sign up",
         flagshipBadge: "Main Product",
-        readyBadge: "Ready to use",
+        readyBadge: "Live now",
       },
       capabilitiesSection: {
         badge: "Studio Standards",
@@ -128,8 +123,9 @@ export function HomeContent({ initialLocale }: { initialLocale: Locale }) {
       },
       contactSection: {
         badge: "Start a Conversation",
-        title: "Have a critical product to build?",
-        desc: "We partner with ambitious teams and founders building serious digital infrastructure in Algeria and the MENA region",
+        title: "Follow Fennec and try our apps first",
+        desc: "We share what we build on Instagram, and our followers test new apps before anyone else. For a project or a partnership, email us.",
+        followAction: "Follow on Instagram",
         emailLabel: "Direct studio email",
         copiedText: "Email copied to clipboard",
         copyFailedText: "Copy failed, select the address instead",
@@ -171,9 +167,10 @@ export function HomeContent({ initialLocale }: { initialLocale: Locale }) {
         title: "منتجات صُنعت لتُحدث فرقا حقيقيا",
         subtitle: "مجموعة منتقاة من البرمجيات المنشورة، بُنيت باهتمام فائق ببناء ثقة المستخدم وسرعة الأداء",
         viewCase: "قراءة دراسة الحالة",
-        liveDemo: "جرّبه الآن",
+        liveDemo: "جرّبه مجانًا",
+        freeNote: "3 صور مجانية عند التسجيل",
         flagshipBadge: "المنتج الرئيسي",
-        readyBadge: "جاهز للاستخدام",
+        readyBadge: "متاح الآن",
       },
       capabilitiesSection: {
         badge: "معايير الاستوديو",
@@ -203,8 +200,9 @@ export function HomeContent({ initialLocale }: { initialLocale: Locale }) {
       },
       contactSection: {
         badge: "ابدأ محادثة معنا",
-        title: "هل لديك فكرة منتج أو مشروع رقمي مهم؟",
-        desc: "نتعاون مع الفرق الطموحة والمؤسسين الذين يبنون بنية تحتية رقمية جادة في الجزائر والمنطقة",
+        title: "تابع Fennec وجرّب تطبيقاتنا قبل الجميع",
+        desc: "ننشر على Instagram ما نبنيه، ومتابعونا يجرّبون التطبيقات الجديدة قبل الجميع. ولمشروع أو تعاون، راسلنا على البريد.",
+        followAction: "تابعنا على Instagram",
         emailLabel: "البريد الإلكتروني المباشر",
         copiedText: "تم نسخ البريد الإلكتروني",
         copyFailedText: "تعذّر النسخ، حدّد العنوان يدويًا",
@@ -218,8 +216,8 @@ export function HomeContent({ initialLocale }: { initialLocale: Locale }) {
     },
   }[locale];
 
-  // Flagship project Nabdh
-  const flagshipSlug: ProjectSlug = "koupa";
+  // Flagship: Lamsa Studio, the app people can use and pay for today
+  const flagshipSlug: ProjectSlug = "lamsa-studio";
   const flagshipData: LocalizedProject = projects[flagshipSlug][locale];
 
   // Secondary project slugs
@@ -232,7 +230,7 @@ export function HomeContent({ initialLocale }: { initialLocale: Locale }) {
       <Header
         locale={locale}
         isArabic={isArabic}
-        onToggleLocale={toggleLanguage}
+        switchHref={isArabic ? "/en" : "/"}
       />
 
       <main id="main-content">
@@ -283,7 +281,7 @@ export function HomeContent({ initialLocale }: { initialLocale: Locale }) {
               <p className="section-lead">{content.workSection.subtitle}</p>
             </div>
 
-            {/* Flagship Hero Card: Nabdh */}
+            {/* Flagship card: Lamsa Studio */}
             <div className="flagship-card">
               <div className="flagship-editorial">
                 <div className="flagship-pill">
@@ -337,10 +335,11 @@ export function HomeContent({ initialLocale }: { initialLocale: Locale }) {
                     <ArrowIcon size={15} />
                   </Link>
                 </div>
+                <p className="flagship-note">{content.workSection.freeNote}</p>
               </div>
 
               <div className="flagship-visual">
-                <KoupaShowcase isArabic={isArabic} />
+                <LamsaShowcase isArabic={isArabic} />
               </div>
             </div>
 
@@ -421,9 +420,9 @@ export function HomeContent({ initialLocale }: { initialLocale: Locale }) {
               <ArrowUpRight size={36} strokeWidth={1.8} aria-hidden="true" />
             </a>
             <div className="ct-actions">
-              <a href="mailto:info.fennec.vision@gmail.com" className="hx-btn-primary">
-                <Mail size={17} aria-hidden="true" />
-                {content.contactSection.sendAction}
+              <a href={SOCIAL_LINKS[0].href} target="_blank" rel="noopener noreferrer" className="hx-btn-primary">
+                <ArrowUpRight size={17} aria-hidden="true" />
+                {content.contactSection.followAction}
               </a>
               <button type="button" className="ct-btn-ghost" onClick={copyEmail} aria-live="polite">
                 {copied ? <Check size={17} aria-hidden="true" /> : <Copy size={17} aria-hidden="true" />}
@@ -454,9 +453,9 @@ export function HomeContent({ initialLocale }: { initialLocale: Locale }) {
             ).map(([id, label]) => (
               <a key={id} href={`#${id}`}>{label}</a>
             ))}
-            <a href="https://www.instagram.com/fennec_vision_/" target="_blank" rel="noopener noreferrer">
-              Instagram
-            </a>
+            {SOCIAL_LINKS.map((s) => (
+              <a key={s.href} href={s.href} target="_blank" rel="noopener noreferrer">{s.label}</a>
+            ))}
           </nav>
           <span className="ft-copy">
             © {new Date().getFullYear()} Fennec Vision. {content.footer.rights}

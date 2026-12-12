@@ -54,9 +54,9 @@ function CalloutCard({ type }: { type: Callout }) {
     case "shop":
       return (
         <div className="ks-card ks-card-shop">
-          <span className="ks-avatar">س ح</span>
+          <span className="ks-avatar">ص أ</span>
           <span className="ks-col">
-            <strong>سمير حلاق</strong>
+            <strong>صالون الأمير</strong>
             <small>طريق الضاحية، الشريعة</small>
           </span>
           <span className="ks-price"><small>من</small> 500 دج</span>
@@ -214,7 +214,7 @@ export function KoupaShowcase({ isArabic }: { isArabic: boolean }) {
             <div className="ks-ticket">
               <span className="ks-badge"><i />محجوز</span>
               <strong>حلاقة شعر</strong>
-              <small>سمير حلاق</small>
+              <small>صالون الأمير</small>
               <span className="ks-ticket-row"><b dir="rtl">10:30 ص</b><b>500 دج</b></span>
             </div>
           </div>

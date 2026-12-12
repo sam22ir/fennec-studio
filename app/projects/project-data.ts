@@ -176,7 +176,7 @@ export const projects: Record<ProjectSlug, { en: LocalizedProject; ar: Localized
   nabdh: {
     en: {
       name: "Nabdh",
-      status: "Available outside Google Play",
+      status: "Coming soon",
       category: "Healthcare Access",
       headline: "A clearer, dignified route to medical care",
       description: "Nabdh is an Arabic-first medical booking platform connecting patients with trusted doctors and clinics across Algeria",
@@ -199,7 +199,7 @@ export const projects: Record<ProjectSlug, { en: LocalizedProject; ar: Localized
     },
     ar: {
       name: "نبض",
-      status: "متاح خارج Google Play",
+      status: "قريبًا",
       category: "الرعاية الصحية",
       headline: "طريق أوضح وأيسر للرعاية الطبية",
       description: "نبض هو منصة حجز مواعيد طبية عربية أولاً تربط المرضى بالأطباء والعيادات الموثوقة في الجزائر بوضوح تام",
@@ -224,7 +224,7 @@ export const projects: Record<ProjectSlug, { en: LocalizedProject; ar: Localized
   masroof: {
     en: {
       name: "Masroof",
-      status: "Available outside Google Play",
+      status: "Coming soon",
       category: "Personal Finance",
       headline: "Calm, local-first companion for your everyday money",
       description: "Masroof is an offline-first personal expense tracker built for Algerian Dinar workflows, recurring bills, and savings milestones",
@@ -248,7 +248,7 @@ export const projects: Record<ProjectSlug, { en: LocalizedProject; ar: Localized
     },
     ar: {
       name: "مصاريف",
-      status: "متاح خارج Google Play",
+      status: "قريبًا",
       category: "المال الشخصي",
       headline: "رفيق مالي هادئ ومحلي لإدارة مدخولك ونفقاتك",
       description: "مصاريف هو تطبيق محلي يعمل بدون إنترنت لتتبع المصروفات، وإدارة الميزانية بالدينار الجزائري، وحماية أهداف الادخار",

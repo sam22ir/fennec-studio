@@ -5,37 +5,37 @@ export const visionFaq: Record<"ar" | "en", readonly FaqEntry[]> = {
   en: [
     {
       question: "What is Fennec Vision?",
-      answer: "Fennec Vision is an independent Algerian product studio based in Algiers. It builds digital products for care, local services, beauty, personal finance, and developer tools.",
+      answer: "Fennec Vision is an independent Algerian studio, started by a young Algerian developer, that builds Arabic-first apps for everyday life in Algeria.",
     },
     {
-      question: "Which products does Fennec Vision build?",
-      answer: "Koupa and Lamsa are booking apps for local services. Nabdh connects patients with doctors and clinics. Masroof tracks personal expenses offline. Nexus is a desktop control plane for developers running AI coding agents.",
+      question: "Which apps does Fennec build?",
+      answer: "Lamsa Studio turns a phone photo of a product into a studio shot. Koupa books barbers. The BAC revision app helps 3AS students revise a few minutes a day. Nabdh books doctor appointments, Masroof tracks personal spending offline, and Nexus keeps developers' AI agents in the right project.",
     },
     {
-      question: "Are the products available in Arabic?",
-      answer: "Yes. Fennec designs its products bilingual by default. Nabdh is Arabic-first, and Lamsa is an Arabic-first Android app with a right-to-left interface.",
+      question: "Which apps can I use today?",
+      answer: "Lamsa Studio is live at lamsastudio.dev, with 3 free pictures when you sign up. Koupa and the BAC revision app are in closed testing on Google Play; message KOUPA or BAC to Fennec on Instagram to join. Nabdh and Masroof are coming soon, and Nexus is an early preview.",
     },
     {
-      question: "Does Masroof need an internet connection?",
-      answer: "No. Masroof is offline-first. All financial records stay on your device in local SQLite storage, and you do not need to share bank logins.",
+      question: "Is Lamsa Studio the same as the salon booking app?",
+      answer: "No. Lamsa Studio makes product pictures. The beauty salon booking app is a separate app that is getting a new name.",
     },
   ],
   ar: [
     {
-      question: "ما هو استوديو Fennec؟",
-      answer: "Fennec استوديو مستقل للمنتجات الرقمية من الجزائر، يعمل من الجزائر العاصمة، ويبني منتجات للرعاية الصحية والخدمات المحلية والجمال والمال الشخصي وأدوات المطورين.",
+      question: "ما هو Fennec Vision؟",
+      answer: "Fennec Vision استوديو جزائري مستقل أسسه مطوّر جزائري شاب، يبني تطبيقات عربية أولًا لحياتنا اليومية في الجزائر.",
     },
     {
-      question: "ما المنتجات التي يبنيها Fennec؟",
-      answer: "Koupa ولمسة تطبيقان للحجز في الخدمات المحلية. نبض يربط المرضى بالأطباء والعيادات. Masroof (مصاريف) يتتبع المصاريف الشخصية دون إنترنت. Nexus لوحة تحكم لسطح المكتب للمطورين الذين يشغّلون وكلاء البرمجة بالذكاء الاصطناعي.",
+      question: "ما التطبيقات التي يبنيها Fennec؟",
+      answer: "Lamsa Studio يحوّل صورة سلعتك بالهاتف إلى صورة استوديو. Koupa لحجز الحلاق. تطبيق مراجعة البكالوريا يساعد تلاميذ 3 ثانوي على المراجعة بضع دقائق كل يوم. نبض لمواعيد الطبيب، ومصاريف لتتبّع مصروفك دون إنترنت، وNexus يُبقي وكلاء البرمجة في المشروع الصحيح.",
     },
     {
-      question: "هل المنتجات متاحة باللغة العربية؟",
-      answer: "نعم. يصمم Fennec منتجاته ثنائية اللغة من الأساس. نبض عربي أولاً، ولمسة تطبيق أندرويد عربي أولاً بواجهة من اليمين إلى اليسار.",
+      question: "أي التطبيقات أستطيع استعمالها اليوم؟",
+      answer: "Lamsa Studio متاح الآن على lamsastudio.dev مع 3 صور مجانية عند التسجيل. Koupa وتطبيق مراجعة البكالوريا في اختبار مغلق على Google Play؛ راسل Fennec على Instagram بكلمة KOUPA أو BAC للانضمام. نبض ومصاريف قريبًا، وNexus في معاينة مبكرة.",
     },
     {
-      question: "هل يحتاج Masroof (مصاريف) إلى اتصال بالإنترنت؟",
-      answer: "لا. يعمل Masroof بدون إنترنت أولاً. تبقى جميع السجلات المالية على جهازك في تخزين SQLite محلي، ولا تحتاج إلى مشاركة حسابات بنكية.",
+      question: "هل Lamsa Studio هو تطبيق حجز الصالونات؟",
+      answer: "لا. Lamsa Studio لصور المنتجات، أما تطبيق حجز صالونات التجميل فتطبيق آخر سيحمل اسمًا جديدًا قريبًا.",
     },
   ],
 };

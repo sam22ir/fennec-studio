@@ -7,7 +7,7 @@ import { visionFaq } from "../../vision/vision-faq";
 
 export const metadata: Metadata = pageMetadata({
   title: "Our Vision | Fennec Vision",
-  description: "Fennec Vision's vision: every Algerian handles their day from their phone, clearly and in their own language, without queues or waiting. Five products, one vision.",
+  description: "Fennec Vision's vision: every Algerian handles their day from their phone, clearly and in their own language, without queues or waiting. Six apps, one vision.",
   path: "/en/vision",
   locale: "en",
   translations: { ar: "/vision", en: "/en/vision" },

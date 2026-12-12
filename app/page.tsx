@@ -3,8 +3,8 @@ import { HomeContent } from "./home-content";
 import { pageMetadata } from "./seo/site-metadata";
 
 export const metadata: Metadata = pageMetadata({
-  title: "فينك | منتجات رقمية مفيدة من الجزائر",
-  description: "فينك استوديو مستقل للمنتجات الرقمية من الجزائر، يبني تجارب رقمية أوضح للرعاية الصحية والخدمات المحلية والجمال والمال الشخصي وأدوات المطورين.",
+  title: "Fennec | تطبيقات جزائرية تسهّل يومك",
+  description: "Fennec استوديو جزائري مستقل يبني تطبيقات عربية أولًا: Lamsa Studio يحوّل صورة سلعتك بالهاتف إلى صورة استوديو، وKoupa لحجز الحلاقة، وتطبيق لمراجعة البكالوريا، ومنتجات أخرى للصحة والمال الشخصي والمطورين.",
   path: "/",
   locale: "ar",
   translations: { ar: "/", en: "/en" },

@@ -144,7 +144,7 @@ export function Header({ locale, onToggleLocale, isArabic, anchorBase = "" }: He
             href={`${anchorBase}#top`}
             className="brand-wordmark-link"
             onClick={(e) => handleNavClick(e, "top")}
-            aria-label="Fennec Studio"
+            aria-label="Fennec Vision"
           >
             <Image
               src="/fennec-wordmark.webp"

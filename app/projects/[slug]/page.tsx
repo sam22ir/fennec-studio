@@ -17,11 +17,11 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   if (!projectSlugs.includes(slug as ProjectSlug)) {
-    return { title: "المشروع غير موجود | فينك", robots: { index: false, follow: false } };
+    return { title: "المشروع غير موجود | Fennec", robots: { index: false, follow: false } };
   }
   const project = projects[slug as ProjectSlug];
   return pageMetadata({
-    title: `${project.en.name} | فينك`,
+    title: `${project.en.name} | Fennec`,
     description: project.ar.description,
     path: `/projects/${slug}`,
     locale: "ar",

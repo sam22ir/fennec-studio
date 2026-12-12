@@ -15,7 +15,7 @@ const organization: JsonLdNode = {
   "@type": "Organization",
   "@id": organizationId,
   name: SITE_NAME,
-  alternateName: "استوديو فينك",
+  alternateName: "استوديو Fennec",
   url: SITE_URL,
   logo: `${SITE_URL}/fennec-logo.jpg`,
   description: studioDescription,
@@ -38,6 +38,8 @@ export function siteJsonLd(): JsonLdNode {
 }
 
 const applicationCategory: Record<ProjectSlug, string> = {
+  "lamsa-studio": "MultimediaApplication",
+  bac: "EducationalApplication",
   koupa: "LifestyleApplication",
   lamsa: "LifestyleApplication",
   nabdh: "HealthApplication",
@@ -47,6 +49,8 @@ const applicationCategory: Record<ProjectSlug, string> = {
 
 // Only platforms stated in project-data.ts are listed; others are left out.
 const operatingSystem: Partial<Record<ProjectSlug, string>> = {
+  "lamsa-studio": "Web",
+  bac: "Android",
   koupa: "iOS, Android",
   lamsa: "Android",
   nexus: "Desktop",

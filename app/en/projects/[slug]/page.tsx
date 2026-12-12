@@ -17,11 +17,11 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   if (!projectSlugs.includes(slug as ProjectSlug)) {
-    return { title: "Project not found | Fennec Studio", robots: { index: false, follow: false } };
+    return { title: "Project not found | Fennec Vision", robots: { index: false, follow: false } };
   }
   const project = projects[slug as ProjectSlug];
   return pageMetadata({
-    title: `${project.en.name} | Fennec Studio`,
+    title: `${project.en.name} | Fennec Vision`,
     description: project.en.description,
     path: `/en/projects/${slug}`,
     locale: "en",

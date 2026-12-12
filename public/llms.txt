@@ -16,11 +16,13 @@ Contact: info.fennec.vision@gmail.com
 
 ## Products
 
+- [Lamsa Studio](https://fennecvision.dev/projects/lamsa-studio): Turns a phone photo of a product into studio shots, posters and ads, keeping the product as it is. Credit packs paid in DZD by EDAHABIA or CIB, 3 free pictures on sign-up. Status: live. Web: https://lamsastudio.dev
+- [BAC Revision](https://fennecvision.dev/projects/bac): Game-like revision app for Algerian 3AS students preparing the BAC, with 28 lessons so far in History and Geography, Islamic sciences, English and French. Status: closed testing on Google Play. Platform: Android.
 - [Koupa](https://fennecvision.dev/projects/koupa): Barbershop discovery and time reservations for neighborhood barbers. Status: closed testing on Google Play. Platform: Android. Web: https://koupa-website.pages.dev
 - [Lamsa](https://fennecvision.dev/projects/lamsa): Arabic-first Android app for women's beauty salons in Algeria, with booking by specialist and time. Status: early release. Web: https://lamsa-website.nafaa-store.workers.dev/
-- [Nabdh](https://fennecvision.dev/projects/nabdh): Arabic-first medical booking platform connecting patients with doctors and clinics across Algeria. Status: available outside Google Play. Web: https://nabdh.uk
-- [Masroof](https://fennecvision.dev/projects/masroof): Offline-first personal expense tracker for Algerian Dinar (DZD) workflows, recurring bills and savings milestones. All data stays on the device. Status: available outside Google Play. Web: https://masroof-legal.pages.dev
-- [Nexus](https://fennecvision.dev/projects/nexus): Desktop control plane for developers running several AI coding agents. It routes each agent to the right project, environment and service account, and keeps credentials in the OS keychain. Status: alpha, live now. Web: https://nexus-guard.nafaa-store.workers.dev/
+- [Nabdh](https://fennecvision.dev/projects/nabdh): Arabic-first medical booking platform connecting patients with doctors and clinics across Algeria. Status: coming soon. Web: https://nabdh.uk
+- [Masroof](https://fennecvision.dev/projects/masroof): Offline-first personal expense tracker for Algerian Dinar (DZD) workflows, recurring bills and savings milestones. All data stays on the device. Status: coming soon. Web: https://masroof-legal.pages.dev
+- [Nexus](https://fennecvision.dev/projects/nexus): Desktop control plane for developers running several AI coding agents. It routes each agent to the right project, environment and service account, and keeps credentials in the OS keychain. Status: early preview. Web: https://nexus-guard.nafaa-store.workers.dev/
 
 ## Optional
 

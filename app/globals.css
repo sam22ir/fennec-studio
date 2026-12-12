@@ -2891,7 +2891,7 @@ html { scroll-behavior: smooth; }
 .vs-next { background: var(--surface); border-top: 1px solid var(--line); }
 .vs-next-inner { max-width: 1200px; margin: 0 auto; padding: clamp(72px, 10vw, 128px) var(--page-x); display: flex; flex-direction: column; gap: 20px; }
 .vs-next-slots { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 1.6vw, 20px); }
-.vs-next-slot { min-height: 140px; display: grid; place-items: center; border: 1px dashed var(--line-strong); border-radius: 22px; }
+.vs-next-slot { min-height: 140px; display: flex; flex-direction: column; gap: 8px; padding: clamp(18px, 2vw, 24px); background: var(--bg, #fff); border: 1px solid var(--line-strong); border-radius: 22px; }
 .vs-next-label { font-size: 0.95rem; font-weight: 600; color: var(--ink-muted); }
 .vs-wait { display: flex; flex-direction: column; gap: 16px; padding: clamp(20px, 2.4vw, 28px); border: 1px solid var(--line-strong); border-radius: 22px; }
 .vs-wait-title { margin: 0; font-size: 1.05rem; font-weight: 700; color: var(--ink); }
@@ -2962,3 +2962,23 @@ html { scroll-behavior: smooth; }
 /* BAC app screens on its case study */
 .bac-screens { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; padding: 8px; }
 .bac-screens img { width: 100%; height: auto; border-radius: 18px; box-shadow: 0 20px 40px -24px rgba(13, 42, 30, 0.5); }
+
+/* Vision page: way back home and the real "what's next" cards */
+.vs-back-row { max-width: 1200px; margin: 0 auto; padding: 18px var(--page-x) 0; }
+.vs-back-pill { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line-strong); color: var(--ink); font-weight: 600; font-size: 0.92rem; text-decoration: none; background: var(--surface); }
+.vs-back-pill:hover { border-color: var(--green); color: var(--green); }
+.vs-back-pill:focus-visible, .vs-home-card:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+.vs-next-status { align-self: flex-start; padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; color: var(--green); background: var(--green-subtle); }
+.vs-next-name { margin: 4px 0 0; font-size: 1.15rem; font-weight: 700; color: var(--ink); }
+.vs-next-text { margin: 0; font-size: 0.95rem; line-height: 1.7; color: var(--ink-muted); }
+.vs-next-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+.vs-home { max-width: 1200px; margin: 0 auto; padding: clamp(40px, 6vw, 72px) var(--page-x); }
+.vs-home-card { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: clamp(22px, 3vw, 32px); border-radius: 24px; background: var(--green); color: #fff; text-decoration: none; box-shadow: 0 30px 60px -36px rgba(0, 70, 36, 0.7); }
+.vs-home-card:hover { background: var(--green-deep); }
+.vs-home-text { display: flex; flex-direction: column; gap: 6px; }
+.vs-home-text strong { font-size: clamp(1.15rem, 2.4vw, 1.5rem); }
+.vs-home-text small { font-size: 0.95rem; opacity: 0.85; }
+.vs-home-go { flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: rgba(255, 255, 255, 0.16); }
+@media (max-width: 640px) {
+  .vs-next-actions a { width: 100%; justify-content: center; }
+}

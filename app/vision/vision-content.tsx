@@ -1,13 +1,12 @@
 "use client";
 
 import { useEffect } from "react";
-import { SOCIAL_LINKS } from "../site-config";
+import { INSTAGRAM_DM, SOCIAL_LINKS } from "../site-config";
 import Link from "next/link";
 import Image from "next/image";
-import { Compass, Cpu, Globe, Languages, Layers, LayoutDashboard, MapPin, Gauge, Type } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Compass, Cpu, Globe, Languages, MapPin, Gauge, Type } from "lucide-react";
 import { Header } from "../components/Header";
 import { visionFaq } from "./vision-faq";
-import { WaitlistForm } from "./waitlist-form";
 import { EcosystemOrbit } from "./ecosystem-orbit";
 
 type Locale = "en" | "ar";
@@ -23,16 +22,10 @@ const copy = {
       { title: "Authentic Arabic UX", desc: "RTL is not a CSS property we flip at the end. Typography, visual rhythm, and microcopy are authored natively in Arabic", icon: Globe },
     ],
     mapBadge: "Ecosystem",
-    mapTitle: "Five products, one vision",
+    mapTitle: "Six apps, one vision",
     hubLabel: "Vision",
     principlesBadge: "Studio Principles",
-    principlesTitle: "How we work",
-    standards: [
-      { title: "Product Strategy & Architecture", text: "Mapping real user frictions in the Algerian ecosystem and architecting lean, durable software foundations" },
-      { title: "Bilingual Design Systems", text: "High-contrast, accessible visual systems that honor both Arabic typography and Latin technical terms effortlessly" },
-      { title: "Full-Stack Web & Mobile", text: "Offline-first progressive web apps, resilient APIs, and snappy interfaces built with modern TypeScript and React" },
-      { title: "Operational Tooling", text: "Custom internal dashboards and automation pipelines tailored for local Algerian operations and payment flows" },
-    ],
+    principlesTitle: "How we build",
     product: [
       { title: "Local by design", text: "Algeria as lived context, not as surface decoration" },
       { title: "Clear at every step", text: "Direct language and legible interaction" },
@@ -40,9 +33,16 @@ const copy = {
       { title: "Bilingual by default", text: "English and Arabic, equally intentional" },
     ],
     nextBadge: "What's Next",
-    nextTitle: "Coming soon",
-    nextSlots: ["Coming soon", "Coming soon", "Coming soon"],
-    homeLink: "Back to home",
+    nextTitle: "Be the first to try what's coming",
+    nextSlots: [
+      { name: "Koupa", status: "Closed testing on Google Play", text: "Barbers and customers can join the test now: message KOUPA." },
+      { name: "BAC Revision", status: "Closed testing on Google Play", text: "3AS students can join the test now: message BAC." },
+      { name: "Salon booking app", status: "New name coming", text: "Booking with a beauty salon specialist, without a phone call." },
+    ],
+    nextCta: "Message Fennec on Instagram",
+    followCta: "Follow on Instagram",
+    homeLink: "Back to the home page",
+    homeHint: "See every app, the studio and how to reach us",
     footerTagline: "Independent Digital Product Engineering in Algiers",
     footerRights: "All rights reserved",
     contactCta: "Start a project",
@@ -58,16 +58,10 @@ const copy = {
       { title: "عربية أصيلة من الأساس", desc: "دعم الاتجاه (RTL) ليس مجرد خاصية CSS نفعّلها في النهاية. التيبوغرافيا والإيقاع البصري والنصوص مصممة بالعربية أولا", icon: Globe },
     ],
     mapBadge: "المنظومة",
-    mapTitle: "خمسة منتجات، رؤية واحدة",
+    mapTitle: "ستة تطبيقات، رؤية واحدة",
     hubLabel: "الرؤية",
     principlesBadge: "مبادئ الاستوديو",
-    principlesTitle: "كيف نعمل",
-    standards: [
-      { title: "استراتيجية وهندسة المنتج", text: "فهم العوائق الحقيقية في السوق الجزائري وبناء أسس برمجية متينة ومستدامة" },
-      { title: "أنظمة تصميم ثنائية اللغة", text: "أنظمة بصرية عالية التباين وسهلة القراءة توازن باقتدار بين جمال الخط العربي ودقة المصطلحات التقنية" },
-      { title: "تطوير ويب وتطبيقات متكاملة", text: "تطبيقات سريعة الاستجابة تعمل دون اتصال بالإنترنت، وواجهات رشيقة مبنية بـ TypeScript و React" },
-      { title: "أدوات ولوحات تحكم تشغيلية", text: "لوحات تحكم برمجية وأنظمة أتمتة مخصصة لفرق العمل والعمليات اللوجستية والمالية المحلية" },
-    ],
+    principlesTitle: "كيف نبني",
     product: [
       { title: "محلي بالتصميم", text: "الجزائر واقعاً معاشاً، لا زينة سطحية" },
       { title: "واضح في كل خطوة", text: "لغة مباشرة وتفاعل مقروء" },
@@ -75,9 +69,16 @@ const copy = {
       { title: "ثنائي اللغة بالأصل", text: "الإنجليزية والعربية، بقصد متساوٍ" },
     ],
     nextBadge: "ما القادم",
-    nextTitle: "قريباً",
-    nextSlots: ["قريباً", "قريباً", "قريباً"],
-    homeLink: "العودة إلى الرئيسية",
+    nextTitle: "كن أول من يجرّب ما هو قادم",
+    nextSlots: [
+      { name: "Koupa", status: "اختبار مغلق على Google Play", text: "الحلاقون والزبائن يقدرون ينضمو للتجربة الآن: راسلنا بكلمة KOUPA." },
+      { name: "مراجعة البكالوريا", status: "اختبار مغلق على Google Play", text: "تلاميذ 3 ثانوي يقدرون ينضمو للتجربة الآن: راسلنا بكلمة BAC." },
+      { name: "تطبيق حجز الصالونات", status: "اسم جديد قريبًا", text: "الحجز عند مختصة في صالون التجميل، بلا مكالمة." },
+    ],
+    nextCta: "راسل Fennec على Instagram",
+    followCta: "تابعنا على Instagram",
+    homeLink: "العودة إلى الصفحة الرئيسية",
+    homeHint: "كل التطبيقات، الاستوديو، وطريقة التواصل معنا",
     footerTagline: "استوديو Fennec، هندسة وتصميم المنتجات الرقمية المستقلة في الجزائر",
     footerRights: "جميع الحقوق محفوظة",
     contactCta: "ابدأ مشروعك",
@@ -87,7 +88,6 @@ const copy = {
 
 const pillarIcons = [Compass, Cpu, Globe];
 const principleIcons = [MapPin, Type, Gauge, Languages];
-const standardIcons = [Compass, Languages, Layers, LayoutDashboard];
 
 // Shared Vision page body. Each route passes its locale so the static HTML
 // already contains that language's copy.
@@ -97,6 +97,8 @@ export function VisionContent({ initialLocale }: { initialLocale: Locale }) {
   const t = copy[locale];
   const anchorBase = isArabic ? "/" : "/en";
   const homeHref = isArabic ? "/" : "/en";
+  const BackArrow = isArabic ? ArrowRight : ArrowLeft;
+  const GoArrow = isArabic ? ArrowLeft : ArrowRight;
 
   useEffect(() => {
     document.documentElement.lang = locale;
@@ -109,6 +111,12 @@ export function VisionContent({ initialLocale }: { initialLocale: Locale }) {
       <Header locale={locale} isArabic={isArabic} switchHref={isArabic ? "/en/vision" : "/vision"} anchorBase={anchorBase} />
 
       <main id="main-content" className="vs-page">
+        <div className="vs-back-row">
+          <Link href={homeHref} className="vs-back-pill">
+            <BackArrow size={16} aria-hidden="true" />
+            <span>{t.homeLink}</span>
+          </Link>
+        </div>
         {/* 1. MANIFESTO */}
         <section className="vx vs-manifesto" id="manifesto">
           <div className="vx-inner">
@@ -152,20 +160,6 @@ export function VisionContent({ initialLocale }: { initialLocale: Locale }) {
               <span className="kicker">{t.principlesBadge}</span>
               <h2 className="st-title">{t.principlesTitle}</h2>
             </div>
-            <ol className="st-bento">
-              {t.standards.map((item, i) => {
-                const Icon = standardIcons[i];
-                return (
-                  <li key={item.title} className={`st-cell st-cell-${i + 1}`}>
-                    <span className="st-icon"><Icon size={22} strokeWidth={1.8} aria-hidden="true" /></span>
-                    <div className="st-cell-body">
-                      <h3 className="st-cell-title">{item.title}</h3>
-                      <p className="st-cell-text">{item.text}</p>
-                    </div>
-                  </li>
-                );
-              })}
-            </ol>
             <ul className="vs-principle-list">
               {t.product.map((item, i) => {
                 const Icon = principleIcons[i];
@@ -181,7 +175,33 @@ export function VisionContent({ initialLocale }: { initialLocale: Locale }) {
           </div>
         </section>
 
-        {/* 4. FAQ */}
+        {/* 4. WHAT'S NEXT */}
+        <section className="vs-next" id="next" aria-labelledby="vs-next-title">
+          <div className="vs-next-inner">
+            <span className="kicker">{t.nextBadge}</span>
+            <h2 className="section-title" id="vs-next-title">{t.nextTitle}</h2>
+            <ul className="vs-next-slots">
+              {t.nextSlots.map((slot) => (
+                <li key={slot.name} className="vs-next-slot">
+                  <span className="vs-next-status">{slot.status}</span>
+                  <h3 className="vs-next-name">{slot.name}</h3>
+                  <p className="vs-next-text">{slot.text}</p>
+                </li>
+              ))}
+            </ul>
+            <div className="vs-next-actions">
+              <a href={INSTAGRAM_DM} target="_blank" rel="noopener noreferrer" className="hx-btn-primary">
+                <ArrowUpRight size={17} aria-hidden="true" />
+                {t.nextCta}
+              </a>
+              <a href={SOCIAL_LINKS[0].href} target="_blank" rel="noopener noreferrer" className="ct-btn-ghost">
+                {t.followCta}
+              </a>
+            </div>
+          </div>
+        </section>
+
+        {/* 5. FAQ */}
         <section className="st vs-principles" id="faq" aria-labelledby="vs-faq-title">
           <div className="st-inner">
             <div className="vs-principles-head">
@@ -199,20 +219,15 @@ export function VisionContent({ initialLocale }: { initialLocale: Locale }) {
           </div>
         </section>
 
-        {/* 5. WHAT'S NEXT */}
-        <section className="vs-next" id="next" aria-labelledby="vs-next-title">
-          <div className="vs-next-inner">
-            <span className="kicker">{t.nextBadge}</span>
-            <h2 className="section-title" id="vs-next-title">{t.nextTitle}</h2>
-            <ul className="vs-next-slots">
-              {t.nextSlots.map((label, i) => (
-                <li key={i} className="vs-next-slot">
-                  <span className="vs-next-label">{label}</span>
-                </li>
-              ))}
-            </ul>
-            <WaitlistForm locale={locale} />
-          </div>
+        {/* 6. BACK TO THE HOME PAGE */}
+        <section className="vs-home" aria-label={t.homeLink}>
+          <Link href={homeHref} className="vs-home-card">
+            <span className="vs-home-text">
+              <strong>{t.homeLink}</strong>
+              <small>{t.homeHint}</small>
+            </span>
+            <span className="vs-home-go" aria-hidden="true"><GoArrow size={22} /></span>
+          </Link>
         </section>
       </main>
 

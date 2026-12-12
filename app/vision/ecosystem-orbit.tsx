@@ -13,7 +13,7 @@ import {
   type MotionValue,
 } from "framer-motion";
 import { productBrands } from "../components/product-brands";
-import { projects, type ProjectSlug } from "../projects/project-data";
+import { homeSlugs, projects, type ProjectSlug } from "../projects/project-data";
 
 type Locale = "en" | "ar";
 
@@ -24,7 +24,7 @@ const CENTER = SIZE / 2;
 const RADIUS = 200;
 const DEGREES_PER_MS = 0.006; // one full turn every 60 seconds
 
-const orbitSlugs: ProjectSlug[] = ["koupa", "lamsa", "nabdh", "masroof", "nexus"];
+const orbitSlugs: readonly ProjectSlug[] = homeSlugs;
 
 // Node i starts at evenly spaced angles, beginning at the top of the ring.
 const baseAngle = (index: number) => -90 + (index * 360) / orbitSlugs.length;

@@ -16,7 +16,7 @@ Contact: info.fennec.vision@gmail.com
 
 ## Products
 
-- [Koupa](https://fennecvision.dev/projects/koupa): Barbershop discovery and time reservations for neighborhood barbers. Status: in active development. Platforms: iOS and Android. Web: https://koupa-website.pages.dev
+- [Koupa](https://fennecvision.dev/projects/koupa): Barbershop discovery and time reservations for neighborhood barbers. Status: closed testing on Google Play. Platform: Android. Web: https://koupa-website.pages.dev
 - [Lamsa](https://fennecvision.dev/projects/lamsa): Arabic-first Android app for women's beauty salons in Algeria, with booking by specialist and time. Status: early release. Web: https://lamsa-website.nafaa-store.workers.dev/
 - [Nabdh](https://fennecvision.dev/projects/nabdh): Arabic-first medical booking platform connecting patients with doctors and clinics across Algeria. Status: available outside Google Play. Web: https://nabdh.uk
 - [Masroof](https://fennecvision.dev/projects/masroof): Offline-first personal expense tracker for Algerian Dinar (DZD) workflows, recurring bills and savings milestones. All data stays on the device. Status: available outside Google Play. Web: https://masroof-legal.pages.dev

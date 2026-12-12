@@ -126,7 +126,7 @@ export const projects: Record<ProjectSlug, { en: LocalizedProject; ar: Localized
   koupa: {
     en: {
       name: "Koupa",
-      status: "In active development",
+      status: "Closed testing on Google Play",
       category: "Local Commerce & Services",
       headline: "Barbershop discovery and time reservations made seamless",
       description: "Koupa helps customers discover neighborhood barbers, pick an open chair, and lets shop owners manage their daily schedule with zero friction",
@@ -140,7 +140,7 @@ export const projects: Record<ProjectSlug, { en: LocalizedProject; ar: Localized
       metrics: [
         ["Experience", "Queue-free booking"],
         ["Focus", "Local barbers & salons"],
-        ["Platform", "iOS & Android"],
+        ["Platform", "Android"],
       ],
       siteUrl: "https://koupa-website.pages.dev",
       siteLabel: "Visit Koupa web",
@@ -150,7 +150,7 @@ export const projects: Record<ProjectSlug, { en: LocalizedProject; ar: Localized
     },
     ar: {
       name: "Koupa",
-      status: "قيد التطوير النشط",
+      status: "اختبار مغلق على Google Play",
       category: "الخدمات المحلية",
       headline: "حجز مواعيد الحلاقة وتنظيم الصالونات بذكاء",
       description: "تطبيق Koupa يساعد الزبائن على اكتشاف أفضل صالونات الحلاقة القريبة، وحجز مقعد بدقة، وإدارة مواعيد المحل دون طوابير انتظار",

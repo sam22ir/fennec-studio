@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { LamsaShowcase } from "../../components/LamsaShowcase";
 import { INSTAGRAM_DM, SOCIAL_LINKS } from "../../site-config";
 import Link from "next/link";
 import Image from "next/image";
@@ -164,6 +165,20 @@ export function CaseStudyClient({ slug, locale }: CaseStudyClientProps) {
                 {slug === "masroof" && <MasroofInteractivePreview isArabic={isArabic} />}
                 {slug === "lamsa" && <LamsaInteractivePreview isArabic={isArabic} />}
                 {slug === "nexus" && <NexusInteractivePreview isArabic={isArabic} />}
+                {slug === "lamsa-studio" && <LamsaShowcase isArabic={isArabic} />}
+                {slug === "bac" && (
+                  <div className="bac-screens">
+                    {[1, 2, 3].map((n) => (
+                      <Image
+                        key={n}
+                        src={`/projects/bac/screen-${n}.webp`}
+                        alt={isArabic ? `شاشة من تطبيق مراجعة البكالوريا ${n}` : `BAC Revision app screen ${n}`}
+                        width={540}
+                        height={960}
+                      />
+                    ))}
+                  </div>
+                )}
               </div>
             </div>
           </div>

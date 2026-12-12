@@ -6,8 +6,8 @@ import { VisionContent } from "./vision-content";
 import { visionFaq } from "./vision-faq";
 
 export const metadata: Metadata = pageMetadata({
-  title: "رؤيتنا | فينك",
-  description: "رؤية فينك: أن يُنجز كل جزائري شؤون يومه من هاتفه، بوضوح وبلغته، دون طوابير ولا انتظار. خمسة منتجات، ورؤية واحدة، وثلاثة التزامات تشكّل كل منتج.",
+  title: "رؤيتنا | Fennec",
+  description: "رؤية Fennec: أن يُنجز كل جزائري شؤون يومه من هاتفه، بوضوح وبلغته، دون طوابير ولا انتظار. خمسة منتجات، ورؤية واحدة، وثلاثة التزامات تشكّل كل منتج.",
   path: "/vision",
   locale: "ar",
   translations: { ar: "/vision", en: "/en/vision" },

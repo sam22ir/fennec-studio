@@ -27,22 +27,22 @@ export function Hero({ locale, isArabic, reducedMotion }: HeroProps) {
 
   const content = {
     en: {
-      lead: "Useful software for",
+      lead: "Algerian apps for",
       tail: "Made in Algeria, for everyday life here",
       intro: "Fennec designs and ships calm, Arabic-first apps that keep working on a weak connection",
       exploreBtn: "See the products",
       caseLink: "Case study",
-      shelfLabel: "Five products, one studio",
+      shelfLabel: "Six products, one studio",
       pause: "Pause rotation",
       play: "Play rotation",
     },
     ar: {
-      lead: "برمجيات مفيدة",
+      lead: "تطبيقات جزائرية",
       tail: "صُنعت في الجزائر، لواقعنا اليومي",
-      intro: "يصمم فينك تطبيقات هادئة، عربية أولًا، تواصل العمل حتى مع اتصال ضعيف",
+      intro: "يصمم Fennec تطبيقات هادئة، عربية أولًا، تواصل العمل حتى مع اتصال ضعيف",
       exploreBtn: "شاهد المنتجات",
       caseLink: "دراسة الحالة",
-      shelfLabel: "خمسة منتجات، استوديو واحد",
+      shelfLabel: "ستة منتجات، استوديو واحد",
       pause: "إيقاف التبديل",
       play: "تشغيل التبديل",
     },

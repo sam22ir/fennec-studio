@@ -3,7 +3,7 @@ import { pageMetadata } from "../../seo/site-metadata";
 import { ProjectsIndex } from "../../projects/projects-index";
 
 export const metadata: Metadata = pageMetadata({
-  title: "All Products and Projects | Fennec Studio",
+  title: "All Products and Projects | Fennec Vision",
   description: "Fennec's published and in-development products, from appointment booking and healthcare to personal finance and developer tools, built around real needs in Algeria.",
   path: "/en/projects",
   locale: "en",

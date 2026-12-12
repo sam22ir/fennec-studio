@@ -1,4 +1,7 @@
-export const projectSlugs = ["koupa", "lamsa", "nabdh", "masroof", "nexus"] as const;
+export const projectSlugs = ["lamsa-studio", "koupa", "bac", "lamsa", "nabdh", "masroof", "nexus"] as const;
+
+// Shown on the home page; the salon booking app keeps its page but stays off the home page until it has its new name.
+export const homeSlugs = ["lamsa-studio", "koupa", "bac", "nabdh", "masroof", "nexus"] as const;
 
 export type ProjectSlug = (typeof projectSlugs)[number];
 
@@ -26,6 +29,100 @@ export interface LocalizedProject {
 }
 
 export const projects: Record<ProjectSlug, { en: LocalizedProject; ar: LocalizedProject }> = {
+  "lamsa-studio": {
+    en: {
+      name: "Lamsa Studio",
+      status: "Live now",
+      category: "AI Product Photos",
+      headline: "Snap your product with your phone, get a studio shot",
+      description: "Lamsa Studio turns a phone photo of your product into studio shots, posters and ads, with the product kept exactly as it is. It also makes portraits, posters and stickers from your own photos",
+      context: "Most Algerian sellers shoot their products on a bed or a table with a phone, and a photographer costs more than a small shop can spend. Lamsa Studio gives them a studio picture in a minute, paid in dinars",
+      approach: [
+        ["01", "Business studio", "Studio shots, ads and posts from one phone photo, keeping the product's shape, colours and label"],
+        ["02", "Personal studio", "Portraits, posters, stickers and new looks from a written idea or your own photo"],
+        ["03", "Priced in dinars", "Credit packs paid by EDAHABIA or CIB card, from 350 DZD for 10 pictures, and 3 free pictures when you sign up"],
+      ],
+      stack: ["Web app", "AI image generation", "Chargily payments", "Arabic and English"],
+      metrics: [
+        ["Platform", "Web, works on any phone"],
+        ["Free", "3 pictures on sign-up"],
+        ["Price", "From 35 DZD a picture"],
+      ],
+      siteUrl: "https://lamsastudio.dev",
+      siteLabel: "Try Lamsa Studio free",
+      theme: "lamsa-studio-theme",
+      logo: "/projects/marks/lamsa-studio.svg",
+    },
+    ar: {
+      name: "Lamsa Studio",
+      status: "متاح الآن",
+      category: "صور المنتجات بالذكاء الاصطناعي",
+      headline: "صوّر سلعتك بالهاتف، واحصل على صورة استوديو",
+      description: "يحوّل Lamsa Studio صورة سلعتك بالهاتف إلى صور استوديو وإعلانات وملصقات، مع الحفاظ على المنتج كما هو تمامًا. ويصنع أيضًا بورتريهات وملصقات وستيكرات من صورك",
+      context: "أغلب البائعين في الجزائر يصوّرون سلعهم فوق السرير أو الطاولة بالهاتف، والمصوّر المحترف يكلّف أكثر مما يتحمله محل صغير. يمنحهم Lamsa Studio صورة استوديو في دقيقة، والدفع بالدينار",
+      approach: [
+        ["01", "استوديو التجارة", "صور استوديو وإعلانات ومنشورات من صورة هاتف واحدة، مع الحفاظ على شكل المنتج وألوانه وعلامته"],
+        ["02", "الاستوديو الشخصي", "بورتريهات وملصقات وستيكرات وإطلالات جديدة من فكرة مكتوبة أو من صورتك"],
+        ["03", "أسعار بالدينار", "باقات رصيد تُدفع ببطاقة الذهبية أو CIB، من 350 د.ج مقابل 10 صور، و3 صور مجانية عند التسجيل"],
+      ],
+      stack: ["تطبيق ويب", "توليد الصور بالذكاء الاصطناعي", "الدفع عبر Chargily", "عربي وإنجليزي"],
+      metrics: [
+        ["المنصة", "ويب، يعمل على أي هاتف"],
+        ["مجانًا", "3 صور عند التسجيل"],
+        ["السعر", "من 35 د.ج للصورة"],
+      ],
+      siteUrl: "https://lamsastudio.dev",
+      siteLabel: "جرّب Lamsa Studio مجانًا",
+      theme: "lamsa-studio-theme",
+      logo: "/projects/marks/lamsa-studio.svg",
+    },
+  },
+  bac: {
+    en: {
+      name: "BAC Revision",
+      status: "Coming soon on Google Play",
+      category: "Education",
+      headline: "Revise for the BAC in a few minutes a day",
+      description: "A game-like revision app for 3AS students preparing the Algerian BAC: short daily lessons, hearts, XP, streaks and a lesson path for each subject and stream, in Arabic",
+      context: "Long revision sessions are hard to keep up. Short daily lessons with a streak to protect make revising a habit, and the app keeps working with no connection",
+      approach: [
+        ["01", "A path for each subject", "Lessons in order for each subject and stream, following the 3AS programme"],
+        ["02", "Five minutes a day", "Short lessons with hearts, XP and a daily streak, plus a daily reminder"],
+        ["03", "Works offline", "Progress is saved on the phone, so revising doesn't need a connection"],
+      ],
+      stack: ["Expo", "React Native", "Offline-first", "Arabic RTL"],
+      metrics: [
+        ["For", "3AS students, all streams"],
+        ["Platform", "Android"],
+        ["Status", "Closed testing"],
+      ],
+      siteLabel: "Coming soon",
+      theme: "bac-theme",
+      logo: "/projects/marks/bac.webp",
+    },
+    ar: {
+      name: "مراجعة البكالوريا",
+      status: "قريبًا على Google Play",
+      category: "التعليم",
+      headline: "راجع للباك في بضع دقائق كل يوم",
+      description: "تطبيق مراجعة على شكل لعبة لتلاميذ 3 ثانوي المقبلين على البكالوريا: دروس يومية قصيرة، قلوب، نقاط XP، سلسلة أيام ومسار دروس لكل مادة وشعبة، بالعربية",
+      context: "جلسات المراجعة الطويلة صعب الالتزام بها. الدروس القصيرة اليومية مع سلسلة أيام تحافظ عليها تجعل المراجعة عادة، والتطبيق يعمل حتى دون إنترنت",
+      approach: [
+        ["01", "مسار لكل مادة", "دروس مرتبة لكل مادة وشعبة، وفق برنامج السنة الثالثة ثانوي"],
+        ["02", "خمس دقائق في اليوم", "دروس قصيرة بقلوب ونقاط وسلسلة أيام، مع تذكير يومي"],
+        ["03", "يعمل دون إنترنت", "يُحفظ تقدّمك على الهاتف، فلا تحتاج إلى اتصال لتراجع"],
+      ],
+      stack: ["Expo", "React Native", "يعمل دون إنترنت", "واجهة عربية RTL"],
+      metrics: [
+        ["لمن", "تلاميذ 3 ثانوي، كل الشعب"],
+        ["المنصة", "أندرويد"],
+        ["الحالة", "اختبار مغلق"],
+      ],
+      siteLabel: "قريبًا",
+      theme: "bac-theme",
+      logo: "/projects/marks/bac.webp",
+    },
+  },
   koupa: {
     en: {
       name: "Koupa",

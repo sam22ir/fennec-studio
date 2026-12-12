@@ -78,7 +78,7 @@ const copy = {
     nextTitle: "قريباً",
     nextSlots: ["قريباً", "قريباً", "قريباً"],
     homeLink: "العودة إلى الرئيسية",
-    footerTagline: "استوديو فينك، هندسة وتصميم المنتجات الرقمية المستقلة في الجزائر",
+    footerTagline: "استوديو Fennec، هندسة وتصميم المنتجات الرقمية المستقلة في الجزائر",
     footerRights: "جميع الحقوق محفوظة",
     contactCta: "ابدأ مشروعك",
     footerNav: [["موقفنا", "#vision"], ["أعمالنا", "#work"], ["مبادئنا", "#principles"], ["تواصل", "#contact"]],
@@ -223,7 +223,7 @@ export function VisionContent({ initialLocale }: { initialLocale: Locale }) {
       <footer className="ft">
         <div className="ft-inner">
           <div className="ft-brand">
-            <Link href={homeHref} className="ft-wordmark" aria-label="Fennec Studio">
+            <Link href={homeHref} className="ft-wordmark" aria-label="Fennec Vision">
               <Image src="/fennec-wordmark.webp" alt="Fennec" width={150} height={26} />
             </Link>
             <p className="ft-tag">{t.footerTagline}</p>
@@ -234,7 +234,7 @@ export function VisionContent({ initialLocale }: { initialLocale: Locale }) {
             ))}
           </nav>
           <span className="ft-copy">
-            © {new Date().getFullYear()} Fennec Studio. {t.footerRights}
+            © {new Date().getFullYear()} Fennec Vision. {t.footerRights}
           </span>
         </div>
       </footer>

@@ -33,7 +33,7 @@ export function ProjectsIndex({ locale }: ProjectsIndexProps) {
       liveLink: "Live link",
       rights: "All rights reserved",
       home: "Home",
-      tagline: "Fennec Studio · Independent Digital Product Engineering in Algiers",
+      tagline: "Fennec Vision · Independent Digital Product Engineering in Algiers",
       langSwitch: "عربي",
       langAria: "Switch to Arabic",
     },
@@ -46,7 +46,7 @@ export function ProjectsIndex({ locale }: ProjectsIndexProps) {
       liveLink: "الرابط المباشر",
       rights: "جميع الحقوق محفوظة",
       home: "الرئيسية",
-      tagline: "استوديو فينك · هندسة وتصميم المنتجات الرقمية المستقلة في الجزائر",
+      tagline: "استوديو Fennec · هندسة وتصميم المنتجات الرقمية المستقلة في الجزائر",
       langSwitch: "EN",
       langAria: "Switch to English",
     },
@@ -61,7 +61,7 @@ export function ProjectsIndex({ locale }: ProjectsIndexProps) {
     <div className={`fennec-taste-root ${isArabic ? "is-rtl" : "is-ltr"}`} dir={isArabic ? "rtl" : "ltr"}>
       <header className="modern-header">
         <div className="header-inner">
-          <Link href={homeHref} className="brand-wordmark-link" aria-label="Fennec Studio">
+          <Link href={homeHref} className="brand-wordmark-link" aria-label="Fennec Vision">
             <Image
               src="/fennec-wordmark.webp"
               alt="Fennec"
@@ -171,7 +171,7 @@ export function ProjectsIndex({ locale }: ProjectsIndexProps) {
       <footer className="taste-footer">
         <div className="footer-container">
           <div className="footer-top">
-            <Link href={homeHref} className="footer-brand" aria-label="Fennec Studio">
+            <Link href={homeHref} className="footer-brand" aria-label="Fennec Vision">
               <Image
                 src="/fennec-wordmark.webp"
                 alt="Fennec"
@@ -184,7 +184,7 @@ export function ProjectsIndex({ locale }: ProjectsIndexProps) {
           </div>
           <div className="footer-bottom">
             <span className="footer-copy">
-              © {new Date().getFullYear()} Fennec Studio · {ui.rights}
+              © {new Date().getFullYear()} Fennec Vision · {ui.rights}
             </span>
             <Link href={homeHref} className="footer-meta" style={{ textDecoration: "underline" }}>
               {ui.home}

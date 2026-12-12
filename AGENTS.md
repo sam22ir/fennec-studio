@@ -2,13 +2,13 @@
 
 ## Project Overview
 
-Fennec Studio website: a Next.js (App Router) site built as a static export and deployed to Cloudflare Pages (project `fennec-studio`, output `out/`). Pages are bilingual (English and Arabic). Git history exists on `origin/main` (GitHub `sam22ir/fennec-studio`).
+Fennec Vision website (fennecvision.dev): a Next.js (App Router) site built as a static export and deployed to Cloudflare Pages (project `fennec-studio`, output `out/`). Pages are bilingual (English and Arabic). Git history exists on `origin/main` (GitHub `sam22ir/fennec-studio`).
 
 ## Project Structure & Module Organization
 
 - `app/page.tsx` — home page (`/`), with `app/layout.tsx` and `app/globals.css` for the shared shell and styles.
 - `app/projects/page.tsx` — project index (`/projects`).
-- `app/projects/[slug]/page.tsx` and `CaseStudyClient.tsx` — case study pages (`/projects/koupa`, `lamsa`, `nabdh`, `masroof`, `nexus`), statically generated via `generateStaticParams`.
+- `app/projects/[slug]/page.tsx` and `CaseStudyClient.tsx` — case study pages (`/projects/lamsa-studio`, `koupa`, `bac`, `lamsa`, `nabdh`, `masroof`, `nexus`; the salon app `lamsa` stays off the home page via `homeSlugs`), statically generated via `generateStaticParams`.
 - `app/projects/project-data.ts` — source of truth for project content (slugs, English and Arabic copy, logos, screens). Edit project content here.
 - `app/components/` — shared UI (`Header`, `Hero`, `ProjectPreviews`, `KoupaShowcase`, animated marks, and similar).
 - `public/` — static assets (`fennec-*.jpg` brand images, `projects/` logos, marks and screens, `fonts/`).

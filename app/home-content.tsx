@@ -26,7 +26,7 @@ import { Hero } from "./components/Hero";
 import { KoupaShowcase } from "./components/KoupaShowcase";
 import { productBrands, productOrder } from "./components/product-brands";
 import { StanceWave } from "./components/StanceWave";
-import { projects, projectSlugs, ProjectSlug, LocalizedProject } from "./projects/project-data";
+import { projects, homeSlugs, ProjectSlug, LocalizedProject } from "./projects/project-data";
 
 export type Locale = "en" | "ar";
 
@@ -144,7 +144,7 @@ export function HomeContent({ initialLocale }: { initialLocale: Locale }) {
     ar: {
       visionSection: {
         badge: "موقفنا المهني",
-        visionLabel: "رؤية فينك",
+        visionLabel: "رؤية Fennec",
         vision: "أن يُنجز كل جزائري شؤون يومه من هاتفه، بوضوح وبلغته، دون طوابير ولا انتظار",
         heading: "برمجيات تنبع من واقعنا المحلي، لا من ضجيج وادي السيليكون",
         lead: "نصمم أدوات رقمية تراعي جودة الاتصال، عادات الدفع الإقليمية، وتجربة المستخدم العربية من الألف إلى الياء",
@@ -177,7 +177,7 @@ export function HomeContent({ initialLocale }: { initialLocale: Locale }) {
       },
       capabilitiesSection: {
         badge: "معايير الاستوديو",
-        title: "كيف نعمل ونبني في فينك",
+        title: "كيف نعمل ونبني في Fennec",
         items: [
           {
             number: "01",
@@ -212,7 +212,7 @@ export function HomeContent({ initialLocale }: { initialLocale: Locale }) {
         sendAction: "ابدأ مشروعك",
       },
       footer: {
-        tagline: "استوديو فينك، هندسة وتصميم المنتجات الرقمية المستقلة في الجزائر",
+        tagline: "استوديو Fennec، هندسة وتصميم المنتجات الرقمية المستقلة في الجزائر",
         rights: "جميع الحقوق محفوظة",
       },
     },
@@ -223,7 +223,7 @@ export function HomeContent({ initialLocale }: { initialLocale: Locale }) {
   const flagshipData: LocalizedProject = projects[flagshipSlug][locale];
 
   // Secondary project slugs
-  const otherSlugs: ProjectSlug[] = (projectSlugs as readonly ProjectSlug[]).filter(
+  const otherSlugs: ProjectSlug[] = (homeSlugs as readonly ProjectSlug[]).filter(
     (slug) => slug !== flagshipSlug
   );
 
@@ -442,7 +442,7 @@ export function HomeContent({ initialLocale }: { initialLocale: Locale }) {
       <footer className="ft">
         <div className="ft-inner">
           <div className="ft-brand">
-            <Link href="#top" className="ft-wordmark" aria-label="Fennec Studio">
+            <Link href="#top" className="ft-wordmark" aria-label="Fennec Vision">
               <Image src="/fennec-wordmark.webp" alt="Fennec" width={150} height={26} />
             </Link>
             <p className="ft-tag">{content.footer.tagline}</p>
@@ -454,9 +454,12 @@ export function HomeContent({ initialLocale }: { initialLocale: Locale }) {
             ).map(([id, label]) => (
               <a key={id} href={`#${id}`}>{label}</a>
             ))}
+            <a href="https://www.instagram.com/fennec_vision_/" target="_blank" rel="noopener noreferrer">
+              Instagram
+            </a>
           </nav>
           <span className="ft-copy">
-            © {new Date().getFullYear()} Fennec Studio. {content.footer.rights}
+            © {new Date().getFullYear()} Fennec Vision. {content.footer.rights}
           </span>
         </div>
       </footer>

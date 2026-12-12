@@ -67,7 +67,7 @@ export function CaseStudyClient({ slug, locale }: CaseStudyClientProps) {
       <main className="case-study-modern">
         <header className="case-header">
           <div className="case-header-inner">
-            <Link href={homeHref} className="case-brand-logo" aria-label="Fennec Studio">
+            <Link href={homeHref} className="case-brand-logo" aria-label="Fennec Vision">
               <Image
                 src="/fennec-wordmark.webp"
                 alt="Fennec"
@@ -245,7 +245,7 @@ export function CaseStudyClient({ slug, locale }: CaseStudyClientProps) {
         <footer className="case-footer-modern">
           <div className="case-footer-inner">
             <div className="case-footer-brand">
-              <Link href={homeHref} aria-label="Fennec Studio">
+              <Link href={homeHref} aria-label="Fennec Vision">
                 <Image
                   src="/fennec-wordmark.webp"
                   alt="Fennec"

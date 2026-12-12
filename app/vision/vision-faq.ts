@@ -4,11 +4,11 @@ import type { FaqEntry } from "../seo/json-ld";
 export const visionFaq: Record<"ar" | "en", readonly FaqEntry[]> = {
   en: [
     {
-      question: "What is Fennec Studio?",
-      answer: "Fennec Studio is an independent Algerian product studio based in Algiers. It builds digital products for care, local services, beauty, personal finance, and developer tools.",
+      question: "What is Fennec Vision?",
+      answer: "Fennec Vision is an independent Algerian product studio based in Algiers. It builds digital products for care, local services, beauty, personal finance, and developer tools.",
     },
     {
-      question: "Which products does Fennec Studio build?",
+      question: "Which products does Fennec Vision build?",
       answer: "Koupa and Lamsa are booking apps for local services. Nabdh connects patients with doctors and clinics. Masroof tracks personal expenses offline. Nexus is a desktop control plane for developers running AI coding agents.",
     },
     {
@@ -22,16 +22,16 @@ export const visionFaq: Record<"ar" | "en", readonly FaqEntry[]> = {
   ],
   ar: [
     {
-      question: "ما هو استوديو فينك؟",
-      answer: "فينك استوديو مستقل للمنتجات الرقمية من الجزائر، يعمل من الجزائر العاصمة، ويبني منتجات للرعاية الصحية والخدمات المحلية والجمال والمال الشخصي وأدوات المطورين.",
+      question: "ما هو استوديو Fennec؟",
+      answer: "Fennec استوديو مستقل للمنتجات الرقمية من الجزائر، يعمل من الجزائر العاصمة، ويبني منتجات للرعاية الصحية والخدمات المحلية والجمال والمال الشخصي وأدوات المطورين.",
     },
     {
-      question: "ما المنتجات التي يبنيها فينك؟",
+      question: "ما المنتجات التي يبنيها Fennec؟",
       answer: "Koupa ولمسة تطبيقان للحجز في الخدمات المحلية. نبض يربط المرضى بالأطباء والعيادات. Masroof (مصاريف) يتتبع المصاريف الشخصية دون إنترنت. Nexus لوحة تحكم لسطح المكتب للمطورين الذين يشغّلون وكلاء البرمجة بالذكاء الاصطناعي.",
     },
     {
       question: "هل المنتجات متاحة باللغة العربية؟",
-      answer: "نعم. يصمم فينك منتجاته ثنائية اللغة من الأساس. نبض عربي أولاً، ولمسة تطبيق أندرويد عربي أولاً بواجهة من اليمين إلى اليسار.",
+      answer: "نعم. يصمم Fennec منتجاته ثنائية اللغة من الأساس. نبض عربي أولاً، ولمسة تطبيق أندرويد عربي أولاً بواجهة من اليمين إلى اليسار.",
     },
     {
       question: "هل يحتاج Masroof (مصاريف) إلى اتصال بالإنترنت؟",

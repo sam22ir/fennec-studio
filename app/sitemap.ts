@@ -17,6 +17,7 @@ const pages: SitemapPage[] = [
   { path: "/vision", priority: 0.8, translations: { ar: "/vision", en: "/en/vision" } },
   { path: "/en/vision", priority: 0.8, translations: { ar: "/vision", en: "/en/vision" } },
   { path: "/projects", priority: 0.7, translations: { ar: "/projects", en: "/en/projects" } },
+  { path: "/bac/pass", priority: 0.8 },
   { path: "/en/projects", priority: 0.7, translations: { ar: "/projects", en: "/en/projects" } },
   ...projectSlugs.flatMap((slug) => {
     const translations = { ar: `/projects/${slug}`, en: `/en/projects/${slug}` };

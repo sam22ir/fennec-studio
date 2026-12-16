@@ -242,6 +242,13 @@ export function HomeContent({ initialLocale }: { initialLocale: Locale }) {
           reducedMotion={reducedMotion}
         />
 
+        {/* SECTION 1B: CLOSED TESTING SIGN-UP */}
+        <section className="tx" aria-label={isArabic ? "الانضمام إلى الاختبار المغلق" : "Join closed testing"}>
+          <div className="tx-inner">
+            <TesterSignup locale={locale} />
+          </div>
+        </section>
+
         {/* SECTION 2: STANCE */}
         <section className="vx" id="vision">
           <div className="vx-inner">
@@ -420,7 +427,6 @@ export function HomeContent({ initialLocale }: { initialLocale: Locale }) {
               <span>info.fennec.vision@gmail.com</span>
               <ArrowUpRight size={36} strokeWidth={1.8} aria-hidden="true" />
             </a>
-            <TesterSignup locale={locale} />
             <div className="ct-actions">
               <a href={SOCIAL_LINKS[0].href} target="_blank" rel="noopener noreferrer" className="hx-btn-primary">
                 <ArrowUpRight size={17} aria-hidden="true" />

@@ -25,6 +25,7 @@ import { LamsaShowcase } from "./components/LamsaShowcase";
 import { SOCIAL_LINKS } from "./site-config";
 import { productBrands, productOrder } from "./components/product-brands";
 import { StanceWave } from "./components/StanceWave";
+import { TesterSignup } from "./components/TesterSignup";
 import { projects, homeSlugs, ProjectSlug, LocalizedProject } from "./projects/project-data";
 
 export type Locale = "en" | "ar";
@@ -419,6 +420,7 @@ export function HomeContent({ initialLocale }: { initialLocale: Locale }) {
               <span>info.fennec.vision@gmail.com</span>
               <ArrowUpRight size={36} strokeWidth={1.8} aria-hidden="true" />
             </a>
+            <TesterSignup locale={locale} />
             <div className="ct-actions">
               <a href={SOCIAL_LINKS[0].href} target="_blank" rel="noopener noreferrer" className="hx-btn-primary">
                 <ArrowUpRight size={17} aria-hidden="true" />
@@ -448,8 +450,8 @@ export function HomeContent({ initialLocale }: { initialLocale: Locale }) {
           </div>
           <nav className="ft-nav" aria-label={isArabic ? "روابط سريعة" : "Footer"}>
             {(isArabic
-              ? [["work", "أعمالنا"], ["principles", "مبادئنا"], ["contact", "تواصل"]]
-              : [["work", "Work"], ["principles", "Principles"], ["contact", "Contact"]]
+              ? [["work", "أعمالنا"], ["principles", "مبادئنا"], ["testers", "اختبر تطبيقاتنا"], ["contact", "تواصل"]]
+              : [["work", "Work"], ["principles", "Principles"], ["testers", "Test our apps"], ["contact", "Contact"]]
             ).map(([id, label]) => (
               <a key={id} href={`#${id}`}>{label}</a>
             ))}

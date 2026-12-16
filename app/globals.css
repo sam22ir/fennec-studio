@@ -2982,3 +2982,25 @@ html { scroll-behavior: smooth; }
 @media (max-width: 640px) {
   .vs-next-actions a { width: 100%; justify-content: center; }
 }
+
+/* ---------- Tester sign-up (closed testing) ---------- */
+.ts { width: 100%; max-width: 640px; margin-top: 28px; padding: clamp(20px, 3vw, 32px); display: flex; flex-direction: column; gap: 14px; background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius-lg); }
+.ts-title { margin: 0; font-family: var(--display); font-size: clamp(20px, 2.4vw, 28px); font-weight: 700; color: var(--ink); }
+.ts-desc { margin: 0; font-size: 1rem; line-height: 1.8; color: var(--ink-secondary); }
+.ts-row { display: grid; grid-template-columns: 1fr; gap: 14px; }
+@media (min-width: 640px) { .ts-row { grid-template-columns: 1.4fr 1fr; } }
+.ts-field { display: flex; flex-direction: column; gap: 6px; }
+.ts-label { font-size: 0.9rem; font-weight: 600; color: var(--ink); }
+.ts-field input, .ts-field select { min-height: 52px; padding: 0 16px; font: inherit; font-size: 1rem; color: var(--ink); background: var(--paper); border: 1px solid var(--line-strong); border-radius: 12px; }
+.ts-field input:focus-visible, .ts-field select:focus-visible, .ts-consent input:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+.ts-hint { margin: -4px 0 0; font-size: 0.88rem; line-height: 1.6; color: var(--ink-muted); }
+.ts-trap { position: absolute; inset-inline-start: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.ts-consent { display: flex; gap: 10px; align-items: flex-start; font-size: 0.9rem; line-height: 1.7; color: var(--ink-secondary); }
+.ts-consent input { flex: none; width: 20px; height: 20px; margin-top: 3px; accent-color: var(--green); }
+.ts-submit { align-self: flex-start; border: 0; cursor: pointer; }
+.ts-submit:disabled { opacity: 0.7; cursor: progress; }
+.ts-spin { animation: ts-spin 0.9s linear infinite; }
+@keyframes ts-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .ts-spin { animation: none; } }
+.ts-error { margin: 0; font-size: 0.95rem; font-weight: 600; color: var(--red); }
+.ts-done { margin: 0; display: flex; gap: 10px; align-items: center; font-size: 1.05rem; font-weight: 600; color: var(--green-deep); }

@@ -1,5 +1,12 @@
 {
   "name": "fennec-studio",
   "pages_build_output_dir": "./out",
-  "compatibility_date": "2026-07-11"
+  "compatibility_date": "2026-07-11",
+  "d1_databases": [
+    {
+      "binding": "WAITLIST_DB",
+      "database_name": "fennec-waitlist",
+      "database_id": "d983494b-e767-495e-8838-7a3512c4576e"
+    }
+  ]
 }

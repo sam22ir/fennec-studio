@@ -54,6 +54,11 @@ export const onRequestPost: WaitlistHandler = async ({ request, env }) => {
     return json({ ok: false, error: "invalid_email" }, 400);
   }
 
+  // People must tick the consent box before their email is stored.
+  if (body.consent !== true) {
+    return json({ ok: false, error: "consent_required" }, 400);
+  }
+
   const rawInterest = typeof body.interest === "string" ? body.interest.trim() : "";
   if (rawInterest.length > INTEREST_MAX_LENGTH) {
     return json({ ok: false, error: "invalid_interest" }, 400);

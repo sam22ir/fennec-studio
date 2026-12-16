@@ -2984,14 +2984,14 @@ html { scroll-behavior: smooth; }
 }
 
 /* ---------- Tester sign-up (closed testing) ---------- */
-.ts { width: 100%; max-width: 640px; margin-top: 28px; padding: clamp(20px, 3vw, 32px); display: flex; flex-direction: column; gap: 14px; background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius-lg); }
+.ts { box-sizing: border-box; width: 100%; max-width: 640px; margin-top: 28px; padding: clamp(20px, 3vw, 32px); display: flex; flex-direction: column; gap: 14px; background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius-lg); }
 .ts-title { margin: 0; font-family: var(--display); font-size: clamp(20px, 2.4vw, 28px); font-weight: 700; color: var(--ink); }
 .ts-desc { margin: 0; font-size: 1rem; line-height: 1.8; color: var(--ink-secondary); }
-.ts-row { display: grid; grid-template-columns: 1fr; gap: 14px; }
-@media (min-width: 640px) { .ts-row { grid-template-columns: 1.4fr 1fr; } }
-.ts-field { display: flex; flex-direction: column; gap: 6px; }
+.ts-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+@media (min-width: 640px) { .ts-row { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); } }
+.ts-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .ts-label { font-size: 0.9rem; font-weight: 600; color: var(--ink); }
-.ts-field input, .ts-field select { min-height: 52px; padding: 0 16px; font: inherit; font-size: 1rem; color: var(--ink); background: var(--paper); border: 1px solid var(--line-strong); border-radius: 12px; }
+.ts-field input, .ts-field select { box-sizing: border-box; width: 100%; min-width: 0; min-height: 52px; padding: 0 16px; font: inherit; font-size: 1rem; color: var(--ink); background: var(--paper); border: 1px solid var(--line-strong); border-radius: 12px; }
 .ts-field input:focus-visible, .ts-field select:focus-visible, .ts-consent input:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
 .ts-hint { margin: -4px 0 0; font-size: 0.88rem; line-height: 1.6; color: var(--ink-muted); }
 .ts-trap { position: absolute; inset-inline-start: -9999px; width: 1px; height: 1px; overflow: hidden; }

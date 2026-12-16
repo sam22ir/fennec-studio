@@ -24,8 +24,7 @@ const COPY = {
       nabdh: "Nabdh",
       masroof: "Masroof",
     },
-    consent:
-      "I agree that Fennec Vision may email me about testing. My email is stored on Cloudflare servers in Europe, and I can ask to delete it anytime.",
+    consent: "I agree that Fennec Vision may email me about testing.",
     submit: "Join the list",
     sending: "Sending",
     done: "You are on the list. We will email you when a test opens.",
@@ -49,8 +48,7 @@ const COPY = {
       nabdh: "نبض",
       masroof: "مصاريف",
     },
-    consent:
-      "أوافق على أن تراسلني Fennec Vision بخصوص الاختبار. يُحفظ بريدي على خوادم Cloudflare في أوروبا، ويمكنني طلب حذفه في أي وقت.",
+    consent: "أوافق على أن تراسلني Fennec Vision بخصوص الاختبار.",
     submit: "انضم إلى القائمة",
     sending: "جارٍ الإرسال",
     done: "تمت إضافتك إلى القائمة. سنراسلك عندما يُفتح اختبار جديد.",

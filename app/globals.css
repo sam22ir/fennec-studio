@@ -3004,3 +3004,6 @@ html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { .ts-spin { animation: none; } }
 .ts-error { margin: 0; font-size: 0.95rem; font-weight: 600; color: var(--red); }
 .ts-done { margin: 0; display: flex; gap: 10px; align-items: center; font-size: 1.05rem; font-weight: 600; color: var(--green-deep); }
+.tx { background: var(--paper); border-top: 1px solid var(--line); }
+.tx-inner { max-width: 1280px; margin: 0 auto; padding: clamp(40px, 6vw, 80px) var(--page-x); display: flex; justify-content: center; }
+.tx .ts { margin-top: 0; }

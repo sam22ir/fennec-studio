@@ -25,7 +25,7 @@ import { LamsaShowcase } from "./components/LamsaShowcase";
 import { SOCIAL_LINKS } from "./site-config";
 import { productBrands, productOrder } from "./components/product-brands";
 import { StanceWave } from "./components/StanceWave";
-import { TesterSignup } from "./components/TesterSignup";
+import { TesterPopup } from "./components/TesterPopup";
 import { projects, homeSlugs, ProjectSlug, LocalizedProject } from "./projects/project-data";
 
 export type Locale = "en" | "ar";
@@ -36,6 +36,8 @@ export function HomeContent({ initialLocale }: { initialLocale: Locale }) {
   const locale = initialLocale;
   const [copied, setCopied] = useState(false);
   const [copyFailed, setCopyFailed] = useState(false);
+  // Goes up each time the footer asks for the closed-testing banner.
+  const [testersSignal, setTestersSignal] = useState(0);
   const isArabic = locale === "ar";
   const reducedMotion = useReducedMotion();
 
@@ -241,13 +243,6 @@ export function HomeContent({ initialLocale }: { initialLocale: Locale }) {
           isArabic={isArabic}
           reducedMotion={reducedMotion}
         />
-
-        {/* SECTION 1B: CLOSED TESTING SIGN-UP */}
-        <section className="tx" aria-label={isArabic ? "الانضمام إلى الاختبار المغلق" : "Join closed testing"}>
-          <div className="tx-inner">
-            <TesterSignup locale={locale} />
-          </div>
-        </section>
 
         {/* SECTION 2: STANCE */}
         <section className="vx" id="vision">
@@ -456,11 +451,14 @@ export function HomeContent({ initialLocale }: { initialLocale: Locale }) {
           </div>
           <nav className="ft-nav" aria-label={isArabic ? "روابط سريعة" : "Footer"}>
             {(isArabic
-              ? [["work", "أعمالنا"], ["principles", "مبادئنا"], ["testers", "اختبر تطبيقاتنا"], ["contact", "تواصل"]]
-              : [["work", "Work"], ["principles", "Principles"], ["testers", "Test our apps"], ["contact", "Contact"]]
+              ? [["work", "أعمالنا"], ["principles", "مبادئنا"], ["contact", "تواصل"]]
+              : [["work", "Work"], ["principles", "Principles"], ["contact", "Contact"]]
             ).map(([id, label]) => (
               <a key={id} href={`#${id}`}>{label}</a>
             ))}
+            <button type="button" className="ft-link-btn" onClick={() => setTestersSignal((n) => n + 1)}>
+              {isArabic ? "اختبر تطبيقاتنا" : "Test our apps"}
+            </button>
             {SOCIAL_LINKS.map((s) => (
               <a key={s.href} href={s.href} target="_blank" rel="noopener noreferrer">{s.label}</a>
             ))}
@@ -470,6 +468,7 @@ export function HomeContent({ initialLocale }: { initialLocale: Locale }) {
           </span>
         </div>
       </footer>
+      <TesterPopup locale={locale} openSignal={testersSignal} />
     </div>
   );
 }

@@ -1,5 +1,7 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "./site-config";
+import { gameSlugs } from "./games/game-data";
+import { news } from "./news/news-data";
 import { projectSlugs } from "./projects/project-data";
 
 export const dynamic = "force-static";
@@ -11,20 +13,24 @@ interface SitemapPage {
   translations?: { ar: string; en: string };
 }
 
+// The same page in both languages.
+const both = (path: string, priority: number): SitemapPage[] => {
+  const translations = { ar: path, en: `/en${path}` };
+  return [
+    { path: translations.ar, priority, translations },
+    { path: translations.en, priority, translations },
+  ];
+};
+
 const pages: SitemapPage[] = [
   { path: "/", priority: 1, translations: { ar: "/", en: "/en" } },
   { path: "/en", priority: 1, translations: { ar: "/", en: "/en" } },
-  { path: "/vision", priority: 0.8, translations: { ar: "/vision", en: "/en/vision" } },
-  { path: "/en/vision", priority: 0.8, translations: { ar: "/vision", en: "/en/vision" } },
-  { path: "/projects", priority: 0.7, translations: { ar: "/projects", en: "/en/projects" } },
-  { path: "/en/projects", priority: 0.7, translations: { ar: "/projects", en: "/en/projects" } },
-  ...projectSlugs.flatMap((slug) => {
-    const translations = { ar: `/projects/${slug}`, en: `/en/projects/${slug}` };
-    return [
-      { path: translations.ar, priority: 0.7, translations },
-      { path: translations.en, priority: 0.7, translations },
-    ];
-  }),
+  ...gameSlugs.flatMap((slug) => both(`/games/${slug}`, 0.9)),
+  ...both("/news", 0.8),
+  ...news.flatMap(({ slug }) => both(`/news/${slug}`, 0.6)),
+  ...both("/vision", 0.7),
+  ...both("/projects", 0.7),
+  ...projectSlugs.flatMap((slug) => both(`/projects/${slug}`, 0.7)),
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

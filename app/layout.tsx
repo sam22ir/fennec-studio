@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./studio.css";
 import { JsonLd } from "./components/JsonLd";
 import { SITE_URL } from "./site-config";
 import { siteJsonLd } from "./seo/json-ld";
@@ -7,8 +8,8 @@ import { siteJsonLd } from "./seo/json-ld";
 // Fallback metadata for routes without their own. Each page sets its own via pageMetadata().
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Fennec | تطبيقات جزائرية تسهّل يومك",
-  description: "Fennec استوديو جزائري مستقل يبني تطبيقات عربية أولًا: Lamsa Studio يحوّل صورة سلعتك بالهاتف إلى صورة استوديو، وKoupa لحجز الحلاقة، وتطبيق لمراجعة البكالوريا، ومنتجات أخرى للصحة والمال الشخصي والمطورين.",
+  title: "Fennec | استوديو جزائري للألعاب والتطبيقات",
+  description: "Fennec استوديو جزائري مستقل يصنع الألعاب والتطبيقات.",
   verification: {
     google: "mHrpWHfL2NNe0M-w7p-_pZ7Ms9v6t_lPIryZCXKQbcQ",
   },

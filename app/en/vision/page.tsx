@@ -6,8 +6,8 @@ import { VisionContent } from "../../vision/vision-content";
 import { visionFaq } from "../../vision/vision-faq";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Our Vision | Fennec Vision",
-  description: "Fennec Vision's vision: every Algerian handles their day from their phone, clearly and in their own language, without queues or waiting. Six apps, one vision.",
+  title: "The studio | Fennec",
+  description: "Fennec is an independent Algerian studio making games and Arabic-first apps. Our vision, how we work, and answers to common questions.",
   path: "/en/vision",
   locale: "en",
   translations: { ar: "/vision", en: "/en/vision" },
@@ -17,7 +17,7 @@ export default function EnglishVisionPage() {
   return (
     <>
       <JsonLd data={faqPageJsonLd(visionFaq.en)} />
-      <VisionContent initialLocale="en" />
+      <VisionContent locale="en" />
     </>
   );
 }

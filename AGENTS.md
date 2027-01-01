@@ -6,12 +6,14 @@ Fennec Vision website (fennecvision.dev): a Next.js (App Router) site built as a
 
 ## Project Structure & Module Organization
 
-- `app/page.tsx` — home page (`/`), with `app/layout.tsx` and `app/globals.css` for the shared shell and styles.
-- `app/projects/page.tsx` — project index (`/projects`).
-- `app/projects/[slug]/page.tsx` and `CaseStudyClient.tsx` — case study pages (`/projects/lamsa-studio`, `koupa`, `bac`, `lamsa`, `nabdh`, `masroof`, `nexus`; the salon app `lamsa` stays off the home page via `homeSlugs`), statically generated via `generateStaticParams`.
-- `app/projects/project-data.ts` — source of truth for project content (slugs, English and Arabic copy, logos, screens). Edit project content here.
-- `app/components/` — shared UI (`Header`, `Hero`, `ProjectPreviews`, `KoupaShowcase`, animated marks, and similar).
-- `public/` — static assets (`fennec-*.jpg` brand images, `projects/` logos, marks and screens, `fonts/`).
+- `app/home-content.tsx` — the home page body: the studio, then games, apps, news and contact. `app/page.tsx` (`/`, Arabic) and `app/en/page.tsx` (`/en`) only pass the locale. Every page has an Arabic route and an `/en` route built the same way.
+- `app/games/game-data.ts` — source of truth for the games (Revolt, Mountain Legion, Freedom Faith), with `game-page.tsx` for `/games/<slug>`. Games are news only: no downloads, no release dates.
+- `app/news/news-data.ts` — studio news, newest first. To post: add an entry at the top, plus `public/news/<slug>.webp` (1600x900) and `public/news/<slug>.jpg` (1200x630, for link previews). The newest post also shows in the hero.
+- `app/projects/project-data.ts` — source of truth for the apps (`lamsa-studio`, `koupa`, `bac`, `lamsa`), with `app-page.tsx` for `/projects/<slug>`. The salon app `lamsa` stays off the home page via `homeSlugs` until it has its new name.
+- `app/vision/` — the studio page and its FAQ.
+- `app/components/` — shared UI. `PageShell` puts the header and footer on every page; `FennecMark` is the logo as a vector, with the squares that fall into place.
+- `app/studio.css` — the design. `app/globals.css` — fonts, colours, the closed-testing banner and the not-found page.
+- `public/` — static assets (`games/`, `news/`, `projects/`, `fonts/`, brand images). Game pictures are taken inside the games or are the games' own art; use no others.
 - `docs/superpowers/` — design specs and plans.
 - Root holds only configuration and top-level docs (`README.md`, `PRODUCT.md`, `CREDITS.md`, `AGENTS.md`).
 

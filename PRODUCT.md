@@ -6,11 +6,11 @@ brand
 
 ## Users
 
-People in Algeria and potential collaborators encountering Fennec Studio for the first time. They need to understand the studio's local point of view, current work, and practical purpose quickly in either English or Arabic.
+People in Algeria, mostly on phones and often coming from Instagram, and potential collaborators. They need to understand who the studio is and what it is making, quickly, in Arabic or English.
 
 ## Product Purpose
 
-Present Fennec as an independent Algerian digital-product studio that reduces everyday friction. Success means visitors leave with a clear sense of the studio's values, products, and local credibility, then feel confident starting a conversation.
+Be the landing page of Fennec Vision, an independent Algerian studio that makes games and apps. The studio comes first, then the games, the apps and the news. Success means visitors understand who Fennec is in one screen, find something they want to follow, and come back for the next post.
 
 ## Brand Personality
 

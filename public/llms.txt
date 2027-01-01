@@ -1,28 +1,31 @@
 # Fennec Vision
 
-> Fennec Vision is an independent Algerian product studio based in Algiers. It builds bilingual (Arabic and English) digital products for care, local services, beauty, personal finance, and developer tools.
-
-Fennec Vision presents its work as one vision: every Algerian handles their day from their phone, clearly and in their own language, without queues or waiting. Products are designed Arabic-first where relevant, and English and Arabic are treated as equally intentional.
+> Fennec Vision is an independent Algerian studio, based in Algiers and started by a young Algerian developer. It makes games and Arabic-first apps.
 
 Contact: info.fennec.vision@gmail.com
 
 ## Pages
 
-- [Home (Arabic)](https://fennecvision.dev/): Studio overview and selected work
-- [Home (English)](https://fennecvision.dev/en): English version of the studio overview
-- [Vision (Arabic)](https://fennecvision.dev/vision): Studio vision, commitments, products and FAQ
-- [Vision (English)](https://fennecvision.dev/en/vision): English version of the vision page, with FAQ
-- [All products and projects](https://fennecvision.dev/projects): Index of the studio's products
+- [Home (Arabic)](https://fennecvision.dev/): The studio, its games, apps and latest news
+- [Home (English)](https://fennecvision.dev/en): The same in English
+- [News](https://fennecvision.dev/en/news): Updates on the games and apps
+- [Studio](https://fennecvision.dev/en/vision): Vision, how the studio works, and FAQ
+- [All apps](https://fennecvision.dev/en/projects): Every app
 
-## Products
+## Games
 
-- [Lamsa Studio](https://fennecvision.dev/projects/lamsa-studio): Turns a phone photo of a product into studio shots, posters and ads, keeping the product as it is. Credit packs paid in DZD by EDAHABIA or CIB, 3 free pictures on sign-up. Status: live. Web: https://lamsastudio.dev
-- [BAC Revision](https://fennecvision.dev/projects/bac): Game-like revision app for Algerian 3AS students preparing the BAC, with 28 lessons so far in History and Geography, Islamic sciences, English and French. Status: closed testing on Google Play. Platform: Android.
-- [Koupa](https://fennecvision.dev/projects/koupa): Barbershop discovery and time reservations for neighborhood barbers. Status: closed testing on Google Play. Platform: Android. Web: https://koupa-website.pages.dev
-- [Lamsa](https://fennecvision.dev/projects/lamsa): Arabic-first Android app for women's beauty salons in Algeria, with booking by specialist and time. Status: early release. Web: https://lamsa-website.nafaa-store.workers.dev/
-- [Nabdh](https://fennecvision.dev/projects/nabdh): Arabic-first medical booking platform connecting patients with doctors and clinics across Algeria. Status: coming soon. Web: https://nabdh.uk
-- [Masroof](https://fennecvision.dev/projects/masroof): Offline-first personal expense tracker for Algerian Dinar (DZD) workflows, recurring bills and savings milestones. All data stays on the device. Status: coming soon. Web: https://masroof-legal.pages.dev
-- [Nexus](https://fennecvision.dev/projects/nexus): Desktop control plane for developers running several AI coding agents. It routes each agent to the right project, environment and service account, and keeps credentials in the OS keychain. Status: early preview. Web: https://nexus-guard.nafaa-store.workers.dev/
+None can be downloaded yet.
+
+- [Revolt](https://fennecvision.dev/en/games/revolt): Online strategy game about freeing an invented country from an empire. Working title. Closest to release. Android first.
+- [Mountain Legion](https://fennecvision.dev/en/games/mountain-legion): Stealth and tactics in an invented 1950s colony. Working title. In development. Android first.
+- [Freedom Faith](https://fennecvision.dev/en/games/freedom-faith): Squad action in an alternate-history Algiers held by an invented army. In development. Android first.
+
+## Apps
+
+- [Lamsa Studio](https://fennecvision.dev/en/projects/lamsa-studio): Turns a phone photo of a product into studio shots, posters and ads. 3 free pictures on sign-up, paid in DZD by EDAHABIA or CIB. Status: live. Web: https://lamsastudio.dev
+- [Koupa](https://fennecvision.dev/en/projects/koupa): Barber booking. Status: closed testing on Google Play. Web: https://koupa-website.pages.dev
+- [BAC Revision](https://fennecvision.dev/en/projects/bac): Short daily lessons for Algerian final-year students. Status: closed testing on Google Play.
+- [Salon booking](https://fennecvision.dev/en/projects/lamsa): Booking for women's beauty salons, getting a new name. Status: early release.
 
 ## Optional
 

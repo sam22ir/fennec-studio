@@ -1,6 +1,6 @@
 # Image Credits
 
-- `public/hero-algiers.jpg`: "Architectural and Cultural Heritage of the Casbah of Algiers 6", via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Architectural_and_Cultural_Heritage_of_the_Casbah_of_Algiers_6.jpg). Check the linked file page for the current attribution and reuse terms before publishing.
+- `public/games/`, `public/news/`: pictures taken inside Fennec's own games, and Revolt's own art. Credits for what the games are built from are in each game's repository.
 
 # Font Credits
 

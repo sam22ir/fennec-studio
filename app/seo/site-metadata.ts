@@ -21,10 +21,15 @@ interface PageMetadataInput {
   locale: SiteLocale;
   // Paths of the same page in each language. Omit when no counterpart exists.
   translations?: { ar: string; en: string };
+  // Own 1200x630 preview picture; the studio's picture is used when left out.
+  image?: { path: string; alt: string };
+  // ISO date; makes the page an article.
+  publishedTime?: string;
 }
 
 // Builds per-page metadata (title, description, canonical, hreflang, Open Graph, Twitter).
-export function pageMetadata({ title, description, path, locale, translations }: PageMetadataInput): Metadata {
+export function pageMetadata({ title, description, path, locale, translations, image, publishedTime }: PageMetadataInput): Metadata {
+  const preview = image ? { ...siteImage, url: `${SITE_URL}${image.path}`, alt: image.alt } : siteImage;
   const otherLocale: SiteLocale = locale === "ar" ? "en" : "ar";
   return {
     title,
@@ -42,14 +47,14 @@ export function pageMetadata({ title, description, path, locale, translations }:
       siteName: SITE_NAME,
       locale: ogLocale[locale],
       alternateLocale: [ogLocale[otherLocale]],
-      type: "website",
-      images: [siteImage],
+      ...(publishedTime ? { type: "article" as const, publishedTime } : { type: "website" as const }),
+      images: [preview],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: [siteImage.url],
+      images: [preview.url],
     },
   };
 }

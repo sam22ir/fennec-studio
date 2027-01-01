@@ -4,7 +4,7 @@ import { JsonLd } from "../../components/JsonLd";
 import { projectJsonLd } from "../../seo/json-ld";
 import { pageMetadata } from "../../seo/site-metadata";
 import { projects, projectSlugs, type ProjectSlug } from "../project-data";
-import { CaseStudyClient } from "./CaseStudyClient";
+import { AppPage } from "../app-page";
 
 export function generateStaticParams() {
   return projectSlugs.map((slug) => ({ slug }));
@@ -29,7 +29,7 @@ export async function generateMetadata({
   });
 }
 
-export default async function CaseStudyPage({
+export default async function AppRoute({
   params,
 }: {
   params: Promise<{ slug: string }>;
@@ -42,7 +42,7 @@ export default async function CaseStudyPage({
   return (
     <>
       <JsonLd data={projectJsonLd(slug as ProjectSlug, "ar")} />
-      <CaseStudyClient slug={slug as ProjectSlug} locale="ar" />
+      <AppPage slug={slug as ProjectSlug} locale="ar" />
     </>
   );
 }

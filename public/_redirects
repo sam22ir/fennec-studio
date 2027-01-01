@@ -1,7 +1,22 @@
 # Short links for posts and the Instagram bio (302 so they can change later).
-/lamsa   /projects/lamsa-studio   302
-/koupa   /projects/koupa          302
-/bac     /projects/bac            302
-/nabdh   /projects/nabdh          302
-/masroof /projects/masroof        302
-/nexus   /projects/nexus          302
+/lamsa     /projects/lamsa-studio    302
+/koupa     /projects/koupa           302
+/bac       /projects/bac             302
+/revolt    /games/revolt             302
+/mountain  /games/mountain-legion    302
+/freedom   /games/freedom-faith      302
+
+# There is no list page for games: the home page is the list.
+/games     /#games     302
+/en/games  /en#games   302
+
+# Products no longer shown on the site.
+/nabdh                  /    302
+/masroof                /    302
+/nexus                  /    302
+/projects/nabdh         /    302
+/projects/masroof       /    302
+/projects/nexus         /    302
+/en/projects/nabdh      /en  302
+/en/projects/masroof    /en  302
+/en/projects/nexus      /en  302

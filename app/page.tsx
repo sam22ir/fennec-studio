@@ -3,13 +3,13 @@ import { HomeContent } from "./home-content";
 import { pageMetadata } from "./seo/site-metadata";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Fennec | تطبيقات جزائرية تسهّل يومك",
-  description: "Fennec استوديو جزائري مستقل يبني تطبيقات عربية أولًا: Lamsa Studio يحوّل صورة سلعتك بالهاتف إلى صورة استوديو، وKoupa لحجز الحلاقة، وتطبيق لمراجعة البكالوريا، ومنتجات أخرى للصحة والمال الشخصي والمطورين.",
+  title: "Fennec | استوديو جزائري للألعاب والتطبيقات",
+  description: "Fennec استوديو جزائري مستقل يصنع الألعاب والتطبيقات: Revolt وMountain Legion وFreedom Faith، ومعها Lamsa Studio وKoupa ومراجعة البكالوريا. تابع آخر الأخبار.",
   path: "/",
   locale: "ar",
   translations: { ar: "/", en: "/en" },
 });
 
 export default function Page() {
-  return <HomeContent initialLocale="ar" />;
+  return <HomeContent locale="ar" />;
 }

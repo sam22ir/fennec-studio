@@ -1,4 +1,6 @@
 import { SITE_NAME, SITE_URL } from "../site-config";
+import { games, type GameSlug } from "../games/game-data";
+import type { NewsPost } from "../news/news-data";
 import { projects, type ProjectSlug } from "../projects/project-data";
 import type { SiteLocale } from "./site-metadata";
 
@@ -9,7 +11,7 @@ const organizationId = `${SITE_URL}/#organization`;
 const websiteId = `${SITE_URL}/#website`;
 
 const studioDescription =
-  "Fennec is an independent Algerian product studio building clearer digital experiences for care, local services, beauty, personal finance, and developer tools.";
+  "Fennec is an independent Algerian studio making games and Arabic-first apps.";
 
 const organization: JsonLdNode = {
   "@type": "Organization",
@@ -42,9 +44,6 @@ const applicationCategory: Record<ProjectSlug, string> = {
   bac: "EducationalApplication",
   koupa: "LifestyleApplication",
   lamsa: "LifestyleApplication",
-  nabdh: "HealthApplication",
-  masroof: "FinanceApplication",
-  nexus: "DeveloperApplication",
 };
 
 // Only platforms stated in project-data.ts are listed; others are left out.
@@ -53,7 +52,6 @@ const operatingSystem: Partial<Record<ProjectSlug, string>> = {
   bac: "Android",
   koupa: "Android",
   lamsa: "Android",
-  nexus: "Desktop",
 };
 
 function softwareApplication(slug: ProjectSlug, locale: SiteLocale): JsonLdNode {
@@ -76,8 +74,8 @@ function softwareApplication(slug: ProjectSlug, locale: SiteLocale): JsonLdNode 
 const localePrefix: Record<SiteLocale, string> = { ar: "", en: "/en" };
 
 const breadcrumbLabels: Record<SiteLocale, { home: string; projects: string }> = {
-  ar: { home: "الرئيسية", projects: "جميع المنتجات والمشاريع" },
-  en: { home: "Home", projects: "All products and projects" },
+  ar: { home: "الرئيسية", projects: "كل التطبيقات" },
+  en: { home: "Home", projects: "All apps" },
 };
 
 export interface BreadcrumbEntry {
@@ -111,6 +109,48 @@ export function projectJsonLd(slug: ProjectSlug, locale: SiteLocale): JsonLdNode
         { name: projects[slug][locale].name, path: `${prefix}/projects/${slug}` },
       ]),
     ],
+  };
+}
+
+// VideoGame entity plus breadcrumb trail for one game page. No offers: nothing is for sale or download yet.
+export function gameJsonLd(slug: GameSlug, locale: SiteLocale): JsonLdNode {
+  const prefix = localePrefix[locale];
+  const game = games[slug];
+  return {
+    "@context": SCHEMA_CONTEXT,
+    "@graph": [
+      {
+        "@type": "VideoGame",
+        "@id": `${SITE_URL}${prefix}/games/${slug}#game`,
+        name: game.name,
+        description: game[locale].line,
+        genre: game[locale].genre,
+        image: `${SITE_URL}${game.og}`,
+        gamePlatform: "Android",
+        inLanguage: ["ar", "fr", "en"],
+        creativeWorkStatus: "In development",
+        author: { "@id": organizationId },
+      },
+      breadcrumbJsonLd([
+        { name: breadcrumbLabels[locale].home, path: prefix || "/" },
+        { name: game.name, path: `${prefix}/games/${slug}` },
+      ]),
+    ],
+  };
+}
+
+export function newsJsonLd(post: NewsPost, locale: SiteLocale): JsonLdNode {
+  return {
+    "@context": SCHEMA_CONTEXT,
+    "@type": "NewsArticle",
+    headline: post[locale].title,
+    description: post[locale].summary,
+    datePublished: post.date,
+    image: [`${SITE_URL}${post.og}`],
+    inLanguage: locale,
+    mainEntityOfPage: `${SITE_URL}${localePrefix[locale]}/news/${post.slug}`,
+    author: { "@id": organizationId },
+    publisher: { "@id": organizationId },
   };
 }
 

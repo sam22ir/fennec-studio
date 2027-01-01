@@ -10,3 +10,5 @@ export const SOCIAL_LINKS: readonly { label: string; href: string }[] = [
 
 // Opens a direct message to Fennec on Instagram, used for tester sign-ups.
 export const INSTAGRAM_DM = "https://ig.me/m/fennec_vision_";
+
+export const CONTACT_EMAIL = "info.fennec.vision@gmail.com";

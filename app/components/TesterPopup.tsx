@@ -7,7 +7,7 @@ type Locale = "en" | "ar";
 type Status = "idle" | "sending" | "done" | "error";
 
 // Values sent as `interest`. Keep in step with the project slugs where one exists.
-const APP_OPTIONS = ["any", "koupa", "bac", "nabdh", "masroof"] as const;
+const APP_OPTIONS = ["any", "koupa", "bac"] as const;
 
 const STORAGE_KEY = "fennec-testers";
 const SHOW_DELAY_MS = 6000;
@@ -29,8 +29,6 @@ const COPY = {
       any: "Any app",
       koupa: "Koupa",
       bac: "BAC Revision",
-      nabdh: "Nabdh",
-      masroof: "Masroof",
     },
     consent: "I agree that Fennec Vision may email me about testing.",
     submit: "Join the list",
@@ -56,8 +54,6 @@ const COPY = {
       any: "أي تطبيق",
       koupa: "Koupa",
       bac: "مراجعة البكالوريا",
-      nabdh: "نبض",
-      masroof: "مصاريف",
     },
     consent: "أوافق على أن تراسلني Fennec Vision بخصوص الاختبار.",
     submit: "انضم إلى القائمة",
@@ -100,9 +96,8 @@ function shouldStaySilent(): boolean {
 
 // Cookie-style closed-testing banner at the bottom of the page. It appears after a short
 // delay, can be dismissed, and posts to the /api/waitlist Pages Function (D1).
-// `openSignal` goes up by one each time something else on the page (the footer link)
-// asks for it to open.
-export function TesterPopup({ locale, openSignal }: { locale: Locale; openSignal: number }) {
+// Any element with `data-open-testers` on the page opens it, already expanded.
+export function TesterPopup({ locale }: { locale: Locale }) {
   const t = COPY[locale];
   const [visible, setVisible] = useState(false);
   const [expanded, setExpanded] = useState(false);
@@ -120,13 +115,17 @@ export function TesterPopup({ locale, openSignal }: { locale: Locale; openSignal
     return () => window.clearTimeout(timer);
   }, []);
 
-  // Opened on purpose from the footer: show it, already expanded.
+  // Opened on purpose from a button on the page: show it, already expanded.
   useEffect(() => {
-    if (openSignal > 0) {
-      setVisible(true);
-      setExpanded(true);
-    }
-  }, [openSignal]);
+    const onClick = (event: MouseEvent) => {
+      if (event.target instanceof Element && event.target.closest("[data-open-testers]")) {
+        setVisible(true);
+        setExpanded(true);
+      }
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, []);
 
   const close = () => {
     setVisible(false);
@@ -249,7 +248,7 @@ export function TesterPopup({ locale, openSignal }: { locale: Locale; openSignal
             <span>{t.consent}</span>
           </label>
 
-          <button type="submit" className="hx-btn-primary tp-submit" disabled={status === "sending"}>
+          <button type="submit" className="btn tp-submit" disabled={status === "sending"}>
             {status === "sending" ? <Loader2 size={17} className="tp-spin" aria-hidden="true" /> : null}
             {status === "sending" ? t.sending : t.submit}
           </button>
@@ -263,7 +262,7 @@ export function TesterPopup({ locale, openSignal }: { locale: Locale; openSignal
       ) : (
         <div className="tp-bar">
           <p className="tp-teaser">{t.teaser}</p>
-          <button type="button" className="hx-btn-primary tp-join" onClick={() => setExpanded(true)}>
+          <button type="button" className="btn tp-join" onClick={() => setExpanded(true)}>
             {t.join}
           </button>
         </div>

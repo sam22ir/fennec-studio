@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
+import { games, gameSlugs } from "./games/game-data";
 import { homeSlugs, projects } from "./projects/project-data";
 import { SOCIAL_LINKS } from "./site-config";
 
@@ -9,16 +10,21 @@ export const metadata: Metadata = {
   robots: { index: false, follow: true },
 };
 
-// Shown for any address that doesn't exist, in Arabic and English, with a way back to every app.
+// Shown for any address that doesn't exist, in Arabic and English, with a way back to every game and app.
 export default function NotFound() {
   return (
     <main className="nf" dir="rtl">
       <Link href="/" aria-label="Fennec Vision">
-        <Image src="/fennec-wordmark.webp" alt="Fennec" width={150} height={26} />
+        <Image src="/fennec-wordmark.svg" alt="Fennec" width={136} height={22} />
       </Link>
       <h1 className="nf-title">هذه الصفحة غير موجودة</h1>
       <p className="nf-sub" dir="ltr">This page doesn&apos;t exist.</p>
       <ul className="nf-apps">
+        {gameSlugs.map((slug) => (
+          <li key={slug}>
+            <Link href={`/games/${slug}`}>{games[slug].name}</Link>
+          </li>
+        ))}
         {homeSlugs.map((slug) => (
           <li key={slug}>
             <Link href={`/projects/${slug}`}>{projects[slug].ar.name}</Link>
